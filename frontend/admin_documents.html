@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Documents - DocHub</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+  <link rel="stylesheet" href="/styles/admin.css">
+</head>
+<body>
+  <main class="container" style="padding:2rem 0;">
+    <div class="section-header">
+      <h1>Document Administration</h1>
+      <div>
+        <a class="btn btn-outline" href="/dashboard">App Dashboard</a>
+        <a class="btn btn-outline" href="/admin/dashboard">Dashboard</a>
+        <a class="btn btn-outline" href="/admin/users">Users</a>
+        <a class="btn btn-outline" href="/admin/logs">Logs</a>
+        <a class="btn btn-outline" href="/pricing" id="pricingLink">Pricing</a>
+        <button id="logoutBtn" class="btn btn-secondary" type="button">Logout</button>
+      </div>
+    </div>
+
+    <section class="admin-layout" style="margin-bottom:1rem;">
+      <div class="admin-toolbar">
+        <input id="search" placeholder="Search title/filename/user" style="min-width:280px;">
+        <select id="status"><option value="">All Status</option><option value="active" selected>Active</option><option value="archived">Archived</option><option value="deleted">Deleted</option></select>
+        <button class="btn btn-primary" id="applyBtn" type="button" onclick="adminDocsApply()">Apply</button>
+      </div>
+    </section>
+
+    <section class="admin-layout">
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>ID</th><th>Title</th><th>Owner</th><th>Type</th><th>Size</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+          <tbody id="docsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/scripts/auth.js"></script>
+  <script>
+    const els = {
+      search: document.getElementById('search'),
+      status: document.getElementById('status'),
+      applyBtn: document.getElementById('applyBtn'),
+      docsBody: document.getElementById('docsBody'),
+      logoutBtn: document.getElementById('logoutBtn'),
+      pricingLink: document.getElementById('pricingLink')
+    };
+
+    async function apiJson(url, options = {}) {
+      const requestOptions = { cache: 'no-store', ...options };
+      const res = await Auth.protectedFetch(url, requestOptions);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    async function ensureAdmin() {
+      const user = await Auth.getCurrentUser();
+      if (!user || !['super_admin','admin','org_admin'].includes(user.role)) {
+        window.location.href = '/dashboard';
+        return false;
+      }
+      if (els.pricingLink && user.role === 'super_admin') {
+        els.pricingLink.style.display = 'none';
+      }
+      return true;
+    }
+
+    async function loadDocs() {
+      const q = els.search.value.trim();
+      const st = els.status.value;
+      const params = new URLSearchParams();
+      if (q) params.set('search', q);
+      if (st) params.set('status', st);
+      params.set('per_page', '100');
+
+      try {
+        const data = await apiJson(`/api/admin/documents?${params.toString()}`);
+        const docs = data.documents || [];
+        els.docsBody.innerHTML = docs.length ? docs.map(d => `
+          <tr>
+            <td>${d.id}</td>
+            <td>${d.title || d.original_filename || ''}</td>
+            <td>${d.owner_name || ''}<br><small>${d.owner_email || ''}</small></td>
+            <td>${d.file_type || ''}</td>
+            <td>${Math.round((d.file_size || 0)/1024)} KB</td>
+            <td>${d.status || ''}</td>
+            <td>${new Date(d.created_at).toLocaleDateString()}</td>
+            <td>
+              <button class="btn btn-outline" onclick="setStatus(${d.id}, 'active')">Active</button>
+              <button class="btn btn-outline" onclick="setStatus(${d.id}, 'archived')">Archive</button>
+              <button class="btn btn-outline" onclick="setStatus(${d.id}, 'deleted')">Delete</button>
+            </td>
+          </tr>
+        `).join('') : '<tr><td colspan="8">No documents found</td></tr>';
+      } catch (err) {
+        els.docsBody.innerHTML = `<tr><td colspan="8">${err.message || 'Failed to load documents'}</td></tr>`;
+      }
+    }
+
+    async function setStatus(id, st) {
+      try {
+        await apiJson(`/api/admin/documents/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: st })
+        });
+        alert('Document updated');
+        loadDocs();
+      } catch (err) {
+        alert(err.message || 'Failed');
+      }
+    }
+
+    els.applyBtn.addEventListener('click', loadDocs);
+    els.logoutBtn.addEventListener('click', () => Auth.logout());
+    ensureAdmin().then(ok => { if (ok) loadDocs(); });
+
+    window.setStatus = setStatus;
+    window.adminDocsApply = () => loadDocs();
+  </script>
+    <script src="/scripts/utils.js"></script></body>
+</html>

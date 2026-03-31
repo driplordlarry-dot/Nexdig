@@ -1,0 +1,540 @@
+<!-- Document Card Component -->
+<div class="document-card-component">
+    <div class="card-checkbox">
+        <input type="checkbox" class="document-checkbox" data-document-id="{{id}}">
+    </div>
+    
+    <div class="card-body" data-document-id="{{id}}">
+        <div class="document-icon">
+            <i class="{{iconClass}}"></i>
+        </div>
+        
+        <div class="document-info">
+            <h4 class="document-title">{{title}}</h4>
+            
+            <div class="document-meta">
+                <span class="meta-item">
+                    <i class="fas fa-calendar"></i>
+                    <span class="meta-text">{{formattedDate}}</span>
+                </span>
+                
+                <span class="meta-item">
+                    <i class="fas fa-weight"></i>
+                    <span class="meta-text">{{formattedSize}}</span>
+                </span>
+                
+                {{#if version}}
+                <span class="meta-item">
+                    <i class="fas fa-code-branch"></i>
+                    <span class="meta-text">v{{version}}</span>
+                </span>
+                {{/if}}
+            </div>
+            
+            {{#if description}}
+            <p class="document-description">{{description}}</p>
+            {{/if}}
+            
+            {{#if tags}}
+            <div class="document-tags">
+                {{#each tags}}
+                <span class="tag">{{this}}</span>
+                {{/each}}
+            </div>
+            {{/if}}
+            
+            {{#if shared}}
+            <span class="shared-badge">
+                <i class="fas fa-share-alt"></i>
+                Shared
+            </span>
+            {{/if}}
+            
+            {{#if workflow}}
+            <div class="workflow-indicator">
+                <i class="fas fa-sync-alt"></i>
+                In workflow: {{workflow}}
+            </div>
+            {{/if}}
+        </div>
+    </div>
+    
+    <div class="card-actions">
+        <button class="action-btn" data-action="preview" title="Preview">
+            <i class="fas fa-eye"></i>
+        </button>
+        
+        <button class="action-btn" data-action="download" title="Download">
+            <i class="fas fa-download"></i>
+        </button>
+        
+        <button class="action-btn" data-action="share" title="Share">
+            <i class="fas fa-share-alt"></i>
+        </button>
+        
+        <div class="dropdown">
+            <button class="action-btn dropdown-toggle" data-action="more" title="More options">
+                <i class="fas fa-ellipsis-v"></i>
+            </button>
+            
+            <div class="dropdown-menu">
+                <a href="#" class="dropdown-item" data-action="rename">
+                    <i class="fas fa-edit"></i> Rename
+                </a>
+                
+                <a href="#" class="dropdown-item" data-action="move">
+                    <i class="fas fa-folder"></i> Move
+                </a>
+                
+                <a href="#" class="dropdown-item" data-action="duplicate">
+                    <i class="fas fa-copy"></i> Duplicate
+                </a>
+                
+                <a href="#" class="dropdown-item" data-action="version">
+                    <i class="fas fa-code-branch"></i> Version History
+                </a>
+                
+                <div class="dropdown-divider"></div>
+                
+                <a href="#" class="dropdown-item text-danger" data-action="delete">
+                    <i class="fas fa-trash"></i> Delete
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    {{#if ocrStatus}}
+    <div class="ocr-status {{ocrStatusClass}}">
+        <i class="fas fa-search"></i>
+        {{ocrStatusText}}
+    </div>
+    {{/if}}
+</div>
+
+<style>
+    .document-card-component {
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        overflow: hidden;
+        transition: var(--transition);
+        position: relative;
+    }
+    
+    .document-card-component:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-checkbox {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        z-index: 1;
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+    
+    .document-card-component:hover .card-checkbox {
+        opacity: 1;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+        cursor: pointer;
+    }
+    
+    .document-icon {
+        width: 48px;
+        height: 48px;
+        background-color: rgba(67, 97, 238, 0.1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+    
+    .document-icon i {
+        font-size: 1.5rem;
+        color: var(--primary-color);
+    }
+    
+    .document-title {
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+        line-height: 1.4;
+        word-break: break-word;
+        color: var(--dark-color);
+    }
+    
+    .document-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+        font-size: 0.85rem;
+        color: var(--gray-color);
+    }
+    
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+    
+    .document-description {
+        color: var(--gray-color);
+        font-size: 0.9rem;
+        margin-bottom: 0.75rem;
+        line-height: 1.4;
+    }
+    
+    .document-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        margin-top: 0.5rem;
+    }
+    
+    .tag {
+        background-color: #f8f9fa;
+        color: var(--gray-color);
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+    }
+    
+    .shared-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background-color: rgba(67, 97, 238, 0.1);
+        color: var(--primary-color);
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+    
+    .workflow-indicator {
+        background-color: rgba(114, 9, 183, 0.1);
+        color: var(--secondary-color);
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        margin-top: 0.5rem;
+    }
+    
+    .card-actions {
+        display: flex;
+        border-top: 1px solid #eaeaea;
+    }
+    
+    .action-btn {
+        flex: 1;
+        background: none;
+        border: none;
+        padding: 0.75rem;
+        color: var(--gray-color);
+        cursor: pointer;
+        transition: var(--transition);
+        position: relative;
+    }
+    
+    .action-btn:hover {
+        background-color: #f8f9fa;
+        color: var(--primary-color);
+    }
+    
+    .dropdown {
+        position: relative;
+    }
+    
+    .dropdown-menu {
+        position: absolute;
+        bottom: 100%;
+        right: 0;
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        min-width: 200px;
+        z-index: 100;
+        display: none;
+    }
+    
+    .dropdown:hover .dropdown-menu {
+        display: block;
+    }
+    
+    .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        color: var(--dark-color);
+        text-decoration: none;
+        transition: var(--transition);
+    }
+    
+    .dropdown-item:hover {
+        background-color: #f8f9fa;
+        color: var(--primary-color);
+    }
+    
+    .dropdown-item i {
+        width: 20px;
+        color: var(--gray-color);
+    }
+    
+    .dropdown-item:hover i {
+        color: var(--primary-color);
+    }
+    
+    .dropdown-divider {
+        height: 1px;
+        background-color: #eaeaea;
+        margin: 0.25rem 0;
+    }
+    
+    .text-danger {
+        color: var(--danger-color);
+    }
+    
+    .text-danger:hover {
+        color: var(--danger-color);
+    }
+    
+    .ocr-status {
+        position: absolute;
+        bottom: 1rem;
+        left: 1rem;
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+    
+    .ocr-status.processing {
+        background-color: rgba(248, 150, 30, 0.1);
+        color: var(--warning-color);
+    }
+    
+    .ocr-status.completed {
+        background-color: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+    }
+    
+    .ocr-status.failed {
+        background-color: rgba(239, 68, 68, 0.1);
+        color: var(--danger-color);
+    }
+</style>
+
+<script>
+    class DocumentCard {
+        constructor(element, data) {
+            this.element = element;
+            this.data = data;
+            this.id = data.id;
+            this.initialize();
+        }
+        
+        initialize() {
+            this.bindEvents();
+            this.render();
+        }
+        
+        bindEvents() {
+            // Preview
+            this.element.querySelector('.card-body').addEventListener('click', () => {
+                this.preview();
+            });
+            
+            // Actions
+            this.element.querySelectorAll('[data-action="preview"]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.preview();
+                });
+            });
+            
+            this.element.querySelectorAll('[data-action="download"]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.download();
+                });
+            });
+            
+            this.element.querySelectorAll('[data-action="share"]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.share();
+                });
+            });
+            
+            // Dropdown actions
+            const dropdownItems = this.element.querySelectorAll('.dropdown-item');
+            dropdownItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const action = item.getAttribute('data-action');
+                    this.handleAction(action);
+                });
+            });
+            
+            // Checkbox
+            const checkbox = this.element.querySelector('.document-checkbox');
+            checkbox.addEventListener('change', () => {
+                this.toggleSelection(checkbox.checked);
+            });
+        }
+        
+        render() {
+            // This would be handled by your template engine
+            // For now, we'll just update the data attributes
+            this.element.dataset.id = this.id;
+            this.element.dataset.type = this.data.type;
+            this.element.dataset.shared = this.data.shared || false;
+        }
+        
+        preview() {
+            document.dispatchEvent(new CustomEvent('document:preview', {
+                detail: { id: this.id, data: this.data }
+            }));
+        }
+        
+        download() {
+            document.dispatchEvent(new CustomEvent('document:download', {
+                detail: { id: this.id }
+            }));
+        }
+        
+        share() {
+            document.dispatchEvent(new CustomEvent('document:share', {
+                detail: { id: this.id, data: this.data }
+            }));
+        }
+        
+        handleAction(action) {
+            switch(action) {
+                case 'rename':
+                    this.rename();
+                    break;
+                case 'move':
+                    this.move();
+                    break;
+                case 'duplicate':
+                    this.duplicate();
+                    break;
+                case 'version':
+                    this.showVersions();
+                    break;
+                case 'delete':
+                    this.delete();
+                    break;
+            }
+        }
+        
+        rename() {
+            const newName = prompt('Enter new name:', this.data.title);
+            if (newName && newName !== this.data.title) {
+                document.dispatchEvent(new CustomEvent('document:rename', {
+                    detail: { id: this.id, newName: newName }
+                }));
+            }
+        }
+        
+        move() {
+            document.dispatchEvent(new CustomEvent('document:move', {
+                detail: { id: this.id }
+            }));
+        }
+        
+        duplicate() {
+            document.dispatchEvent(new CustomEvent('document:duplicate', {
+                detail: { id: this.id }
+            }));
+        }
+        
+        showVersions() {
+            document.dispatchEvent(new CustomEvent('document:versions', {
+                detail: { id: this.id }
+            }));
+        }
+        
+        delete() {
+            if (confirm(`Delete "${this.data.title}"?`)) {
+                document.dispatchEvent(new CustomEvent('document:delete', {
+                    detail: { id: this.id }
+                }));
+            }
+        }
+        
+        toggleSelection(selected) {
+            if (selected) {
+                this.element.classList.add('selected');
+            } else {
+                this.element.classList.remove('selected');
+            }
+            
+            document.dispatchEvent(new CustomEvent('document:selection', {
+                detail: { id: this.id, selected: selected }
+            }));
+        }
+        
+        update(data) {
+            this.data = { ...this.data, ...data };
+            this.render();
+        }
+        
+        destroy() {
+            this.element.remove();
+        }
+    }
+
+    // Initialize all document cards on the page
+    document.addEventListener('DOMContentLoaded', function() {
+        const cards = document.querySelectorAll('.document-card-component');
+        cards.forEach(card => {
+            // Extract data from data attributes or inline JSON
+            const data = JSON.parse(card.dataset.json || '{}');
+            new DocumentCard(card, data);
+        });
+    });
+
+    // Event handlers
+    document.addEventListener('document:preview', function(e) {
+        console.log('Preview document:', e.detail);
+        // Implement preview logic
+    });
+    
+    document.addEventListener('document:download', function(e) {
+        console.log('Download document:', e.detail);
+        // Implement download logic
+    });
+    
+    document.addEventListener('document:share', function(e) {
+        console.log('Share document:', e.detail);
+        // Implement share logic
+    });
+    
+    document.addEventListener('document:rename', function(e) {
+        console.log('Rename document:', e.detail);
+        // Implement rename logic
+    });
+    
+    document.addEventListener('document:delete', function(e) {
+        console.log('Delete document:', e.detail);
+        // Implement delete logic
+    });
+</script>

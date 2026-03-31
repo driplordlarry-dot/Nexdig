@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflows - DocHub</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header"><a href="/dashboard" class="logo"><i class="fas fa-folder-open"></i><span>DocHub</span></a></div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <h3>MAIN</h3>
+                <a href="/dashboard" class="nav-link"><i class="fas fa-home"></i><span>Dashboard</span></a>
+                <a href="/documents" class="nav-link"><i class="fas fa-file-alt"></i><span>Documents</span></a>
+                <a href="/workflows" class="nav-link active"><i class="fas fa-project-diagram"></i><span>Workflows</span></a>
+                <a href="/templates" class="nav-link"><i class="fas fa-layer-group"></i><span>Templates</span></a>
+                <a href="/shared" class="nav-link"><i class="fas fa-share-alt"></i><span>Shared</span></a>
+            </div>
+        </nav>
+        <div class="sidebar-footer"><button id="logoutBtn" class="btn-logout"><i class="fas fa-sign-out-alt"></i></button></div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <div class="search-bar"><i class="fas fa-search"></i><input id="workflowSearch" type="text" placeholder="Search workflows..."></div>
+            <div class="top-bar-actions"><button class="btn btn-primary" id="newWorkflowBtn"><i class="fas fa-plus"></i> New Workflow</button></div>
+        </header>
+
+        <div class="dashboard-content">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="create">Build Workflow</button>
+                <button class="tab-btn" data-tab="my-workflows">My Workflows</button>
+            </div>
+
+            <div id="create" class="tab-content active">
+                <div class="feature-card template-picker" style="margin-bottom: 1rem;">
+                    <h2>Templates</h2>
+                    <p class="template-intro">Pick a starter workflow to auto-fill the form, then customize steps as needed.</p>
+                    <div class="features-grid template-catalog">
+                        <div class="template-card feature-item" data-template="invoice_approval">
+                            <div class="template-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                            <h3>Invoice Approval</h3>
+                            <p>Finance and manager approvals.</p>
+                            <span class="template-pill">Finance</span>
+                        </div>
+                        <div class="template-card feature-item" data-template="contract_review">
+                            <div class="template-icon"><i class="fas fa-file-signature"></i></div>
+                            <h3>Contract Review</h3>
+                            <p>Legal review and sign-off.</p>
+                            <span class="template-pill">Legal</span>
+                        </div>
+                        <div class="template-card feature-item" data-template="employee_onboarding">
+                            <div class="template-icon"><i class="fas fa-user-plus"></i></div>
+                            <h3>Employee Onboarding</h3>
+                            <p>HR onboarding document flow.</p>
+                            <span class="template-pill">HR</span>
+                        </div>
+                        <div class="template-card feature-item" data-template="compliance_audit">
+                            <div class="template-icon"><i class="fas fa-shield-alt"></i></div>
+                            <h3>Compliance Audit</h3>
+                            <p>Policy and evidence approval workflow.</p>
+                            <span class="template-pill">Risk</span>
+                        </div>
+                        <div class="template-card feature-item" data-template="sales_proposal_approval">
+                            <div class="template-icon"><i class="fas fa-chart-line"></i></div>
+                            <h3>Sales Proposal</h3>
+                            <p>Proposal review before client submission.</p>
+                            <span class="template-pill">Sales</span>
+                        </div>
+                        <div class="template-card feature-item" data-template="student_admission_packet" data-sector="school">
+                            <div class="template-icon"><i class="fas fa-school"></i></div>
+                            <h3>School Admissions</h3>
+                            <p>Admissions review and principal approval flow.</p>
+                            <span class="template-pill">Education</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h2>Create / Edit Workflow</h2>
+                    <form id="workflowForm">
+                        <div class="form-group"><label for="workflowName">Name</label><input id="workflowName" required></div>
+                        <div class="form-group"><label for="workflowDescription">Description</label><textarea id="workflowDescription" rows="3"></textarea></div>
+                        <div class="form-group"><label for="workflowType">Type</label><select id="workflowType"><option value="approval">Approval</option><option value="review">Review</option><option value="signature">Signature</option><option value="processing">Processing</option></select></div>
+                        <div class="section-header"><h3>Steps</h3><button type="button" class="btn btn-outline" id="addStepBtn"><i class="fas fa-plus"></i> Add Step</button></div>
+                        <div id="stepsContainer"></div>
+                        <div class="hero-buttons mt-2">
+                            <button type="submit" class="btn btn-primary" id="saveWorkflowBtn">Save Workflow</button>
+                            <button type="button" class="btn btn-outline" onclick="WorkflowBuilder.newWorkflow()">Reset</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="my-workflows" class="tab-content">
+                <div class="feature-card">
+                    <h2>My Workflows</h2>
+                    <div id="workflowsList"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/scripts/utils.js"></script>
+    <script src="/scripts/auth.js"></script>
+    <script src="/scripts/workflow-builder.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) logoutBtn.addEventListener('click', () => Auth.logout());
+
+            const search = document.getElementById('workflowSearch');
+            if (search) {
+                search.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const term = (search.value || '').toLowerCase();
+                        document.querySelectorAll('#workflowsList .workflow-item').forEach(item => {
+                            item.style.display = item.textContent.toLowerCase().includes(term) ? '' : 'none';
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - DocHub</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-folder-open"></i>
+                <span>DocHub</span>
+            </a>
+            <div class="nav-menu">
+                <a href="/">Home</a>
+                <a href="/features">Features</a>
+                <a href="/solutions">Solutions</a>
+                <a href="/pricing" class="active">Pricing</a>
+                <a href="/contact">Contact</a>
+                <a href="/demo">Demo</a>
+                <div class="nav-auth">
+                    <a href="/login" class="btn btn-outline">Login</a>
+                    <a href="/register" class="btn btn-primary">Get Started</a>
+                </div>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Pricing Hero -->
+    <section class="pricing-hero">
+        <div class="container">
+            <h1>Simple, Transparent Pricing</h1>
+            <p>Choose the perfect plan for your business needs</p>
+            <div id="dashboardBackWrap" style="margin: 1rem 0; display:none;">
+                <a href="/dashboard" class="btn btn-outline">Back to Dashboard</a>
+            </div>
+            <div class="billing-toggle">
+                <span>Monthly</span>
+                <label class="switch">
+                    <input type="checkbox" id="billingToggle">
+                    <span class="slider"></span>
+                </label>
+                <span>Annual <span class="discount">(Save 20%)</span></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Plans -->
+    <section class="pricing-plans">
+        <div class="container">
+            <div class="plans-grid">
+                <!-- Free Plan -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3>Free</h3>
+                        <div class="plan-price">
+                            <span class="price">$0</span>
+                            <span class="period">/month</span>
+                        </div>
+                        <p>Perfect for individuals</p>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 5 GB Storage</li>
+                            <li><i class="fas fa-check"></i> Up to 100 documents</li>
+                            <li><i class="fas fa-check"></i> Basic workflows</li>
+                            <li><i class="fas fa-check"></i> Email support</li>
+                            <li><i class="fas fa-check"></i> 1 user</li>
+                        </ul>
+                    </div>
+                    <div class="plan-footer">
+                        <a href="/register" class="btn btn-outline btn-block">Get Started</a>
+                    </div>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="plan-card popular">
+                    <div class="plan-badge">Most Popular</div>
+                    <div class="plan-header">
+                        <h3>Pro</h3>
+                        <div class="plan-price">
+                            <span class="price" data-monthly="29" data-annual="23">$29</span>
+                            <span class="period">/month</span>
+                        </div>
+                        <p>Perfect for small teams</p>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 100 GB Storage</li>
+                            <li><i class="fas fa-check"></i> Unlimited documents</li>
+                            <li><i class="fas fa-check"></i> Advanced workflows</li>
+                            <li><i class="fas fa-check"></i> Priority support</li>
+                            <li><i class="fas fa-check"></i> Up to 5 users</li>
+                            <li><i class="fas fa-check"></i> E-signatures (100/month)</li>
+                            <li><i class="fas fa-check"></i> API access</li>
+                        </ul>
+                    </div>
+                    <div class="plan-footer">
+                        <a href="/register?plan=pro" class="btn btn-primary btn-block">Start Free Trial</a>
+                    </div>
+                </div>
+
+                <!-- Business Plan -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3>Business</h3>
+                        <div class="plan-price">
+                            <span class="price" data-monthly="99" data-annual="79">$99</span>
+                            <span class="period">/month</span>
+                        </div>
+                        <p>Perfect for growing companies</p>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Unlimited Storage</li>
+                            <li><i class="fas fa-check"></i> Unlimited documents</li>
+                            <li><i class="fas fa-check"></i> Advanced workflows</li>
+                            <li><i class="fas fa-check"></i> 24/7 support</li>
+                            <li><i class="fas fa-check"></i> Unlimited users</li>
+                            <li><i class="fas fa-check"></i> Unlimited e-signatures</li>
+                            <li><i class="fas fa-check"></i> Advanced API</li>
+                            <li><i class="fas fa-check"></i> Custom branding</li>
+                            <li><i class="fas fa-check"></i> Audit logs</li>
+                        </ul>
+                    </div>
+                    <div class="plan-footer">
+                        <a href="/contact" class="btn btn-outline btn-block">Contact Sales</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Comparison -->
+    <section class="feature-comparison">
+        <div class="container">
+            <h2>Compare All Features</h2>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Free</th>
+                            <th>Pro</th>
+                            <th>Business</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Storage</td>
+                            <td>5 GB</td>
+                            <td>100 GB</td>
+                            <td>Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td>Documents</td>
+                            <td>100</td>
+                            <td>Unlimited</td>
+                            <td>Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td>Users</td>
+                            <td>1</td>
+                            <td>5</td>
+                            <td>Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td>Workflows</td>
+                            <td>Basic</td>
+                            <td>Advanced</td>
+                            <td>Advanced</td>
+                        </tr>
+                        <tr>
+                            <td>E-Signatures</td>
+                            <td>10/month</td>
+                            <td>100/month</td>
+                            <td>Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td>API Access</td>
+                            <td>-</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Priority Support</td>
+                            <td>-</td>
+                            <td>Yes</td>
+                            <td>24/7</td>
+                        </tr>
+                        <tr>
+                            <td>Custom Branding</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Audit Logs</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>SLA</td>
+                            <td>-</td>
+                            <td>99.5%</td>
+                            <td>99.9%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="pricing-faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>Can I switch plans later?</h4>
+                    <p>Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Is there a setup fee?</h4>
+                    <p>No, there are no setup fees. You only pay the monthly or annual subscription fee.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do you offer discounts for non-profits?</h4>
+                    <p>Yes, we offer special pricing for registered non-profit organizations. Contact our sales team for details.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What payment methods do you accept?</h4>
+                    <p>We accept all major credit cards, PayPal, and bank transfers for annual plans.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can I cancel anytime?</h4>
+                    <p>Yes, you can cancel your subscription at any time. No questions asked.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do you offer a free trial?</h4>
+                    <p>Yes! All paid plans come with a 14-day free trial. No credit card required.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Get Started?</h2>
+            <p>Join thousands of businesses using DocHub today.</p>
+            <div class="cta-buttons">
+                <a href="/register" class="btn btn-primary btn-large">Start 14-Day Free Trial</a>
+                <a href="/contact" class="btn btn-secondary btn-large">Talk to Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <!-- Same footer as index.html -->
+    </footer>
+
+    <script src="/scripts/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Billing toggle
+            const toggle = document.getElementById('billingToggle');
+            const prices = document.querySelectorAll('.plan-price .price');
+            const planCards = document.querySelectorAll('.plans-grid .plan-card');
+            const proBtn = planCards[1] ? planCards[1].querySelector('.plan-footer a') : null;
+            const businessBtn = planCards[2] ? planCards[2].querySelector('.plan-footer a') : null;
+            let currentCycle = 'monthly';
+
+            toggle.addEventListener('change', function() {
+                const isAnnual = this.checked;
+                currentCycle = isAnnual ? 'annual' : 'monthly';
+                
+                prices.forEach(price => {
+                    const monthly = price.dataset.monthly;
+                    const annual = price.dataset.annual;
+                    
+                    if (monthly && annual) {
+                        if (isAnnual) {
+                            price.textContent = '$' + annual;
+                        } else {
+                            price.textContent = '$' + monthly;
+                        }
+                    }
+                });
+            });
+
+            function isBillingAdmin(user) {
+                return !!(user && ['org_admin', 'admin'].includes(user.role));
+            }
+
+            async function startMomoCheckout(plan) {
+                const user = await Auth.getCurrentUser();
+                if (!user) {
+                    window.location.href = `/register?plan=${encodeURIComponent(plan)}`;
+                    return;
+                }
+                if (!isBillingAdmin(user)) {
+                    alert('Only a company admin can complete subscription payment.');
+                    return;
+                }
+
+                const response = await fetch('/api/billing/momo/initialize', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ plan, billing_cycle: currentCycle })
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    alert(data.error || 'Unable to start MoMo payment');
+                    return;
+                }
+                if (!data.authorization_url) {
+                    alert('Payment link unavailable. Configure PAYSTACK keys on the server.');
+                    return;
+                }
+                window.location.href = data.authorization_url;
+            }
+
+            if (proBtn) {
+                proBtn.href = '#';
+                proBtn.textContent = 'Pay with MoMo';
+                proBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    startMomoCheckout('pro');
+                });
+            }
+
+            if (businessBtn) {
+                businessBtn.href = '#';
+                businessBtn.textContent = 'Pay Business with MoMo';
+                businessBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    startMomoCheckout('business');
+                });
+            }
+
+            Auth.getCurrentUser().then((user) => {
+                const backWrap = document.getElementById('dashboardBackWrap');
+                const navAuth = document.querySelector('.nav-auth');
+                if (user) {
+                    if (backWrap) backWrap.style.display = 'block';
+                    if (navAuth) {
+                        navAuth.innerHTML = '<a href="/dashboard" class="btn btn-outline">Dashboard</a>';
+                    }
+                }
+
+                // Super admin should not use pricing/billing checkout.
+                if (user && user.role === 'super_admin') {
+                    window.location.href = '/admin/dashboard';
+                }
+            }).catch(() => {});
+
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('payment') === 'callback' && params.get('reference')) {
+                fetch(`/api/billing/momo/verify?reference=${encodeURIComponent(params.get('reference'))}`, {
+                    credentials: 'include'
+                })
+                .then(r => r.json().then(d => ({ ok: r.ok, d })))
+                .then(({ ok, d }) => {
+                    alert(ok ? (d.message || 'Payment verified') : (d.error || 'Payment verification failed'));
+                })
+                .catch(() => {
+                    alert('Unable to verify payment at this time.');
+                });
+            }
+        });
+    </script>
+    <script src="/scripts/utils.js"></script></body>
+</html>

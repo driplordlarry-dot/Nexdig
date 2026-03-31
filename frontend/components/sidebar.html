@@ -1,0 +1,971 @@
+<!-- Sidebar Component -->
+<aside class="sidebar" id="mainSidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-brand">
+            <i class="fas fa-file-contract"></i>
+            <span>DocHub</span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <div class="sidebar-user">
+        <div class="user-avatar">
+            <img src="https://ui-avatars.com/api/?name=John+Doe&background=4361ee&color=fff" 
+                 alt="User" 
+                 id="sidebarUserAvatar">
+        </div>
+        <div class="user-info">
+            <span class="user-name" id="sidebarUserName">John Doe</span>
+            <span class="user-company" id="sidebarUserCompany">Acme Inc.</span>
+        </div>
+        <button class="user-status" onclick="toggleStatus()" title="Set status">
+            <div class="status-indicator online"></div>
+        </button>
+    </div>
+    
+    <div class="sidebar-search">
+        <div class="search-input">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Quick search..." onkeyup="sidebarSearch(event)">
+        </div>
+    </div>
+    
+    <nav class="sidebar-nav">
+        <div class="nav-section">
+            <div class="nav-section-title">Main</div>
+            
+            <a href="dashboard.html" class="nav-item" id="navDashboard">
+                <div class="nav-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            
+            <a href="documents.html" class="nav-item active" id="navDocuments">
+                <div class="nav-icon">
+                    <i class="fas fa-folder"></i>
+                </div>
+                <span class="nav-text">Documents</span>
+                <span class="nav-badge">247</span>
+            </a>
+            
+            <a href="workflows.html" class="nav-item" id="navWorkflows">
+                <div class="nav-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <span class="nav-text">Workflows</span>
+                <span class="nav-badge">8</span>
+            </a>
+            
+            <a href="templates.html" class="nav-item" id="navTemplates">
+                <div class="nav-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <span class="nav-text">Templates</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <div class="nav-section-title">Collaboration</div>
+            
+            <a href="shared.html" class="nav-item" id="navShared">
+                <div class="nav-icon">
+                    <i class="fas fa-share-alt"></i>
+                </div>
+                <span class="nav-text">Shared with me</span>
+                <span class="nav-badge">12</span>
+            </a>
+            
+            <a href="team.html" class="nav-item" id="navTeam">
+                <div class="nav-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <span class="nav-text">Team</span>
+            </a>
+            
+            <a href="comments.html" class="nav-item" id="navComments">
+                <div class="nav-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <span class="nav-text">Comments</span>
+                <span class="nav-badge">3</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <div class="nav-section-title">Tools</div>
+            
+            <a href="scanner.html" class="nav-item" id="navScanner">
+                <div class="nav-icon">
+                    <i class="fas fa-scanner"></i>
+                </div>
+                <span class="nav-text">Document Scanner</span>
+            </a>
+            
+            <a href="ocr.html" class="nav-item" id="navOCR">
+                <div class="nav-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <span class="nav-text">OCR Processing</span>
+                <span class="nav-badge processing">24</span>
+            </a>
+            
+            <a href="analytics.html" class="nav-item" id="navAnalytics">
+                <div class="nav-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <span class="nav-text">Analytics</span>
+            </a>
+            
+            <a href="reports.html" class="nav-item" id="navReports">
+                <div class="nav-icon">
+                    <i class="fas fa-file-chart-line"></i>
+                </div>
+                <span class="nav-text">Reports</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <div class="nav-section-title">Administration</div>
+            
+            <a href="settings.html" class="nav-item" id="navSettings">
+                <div class="nav-icon">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <span class="nav-text">Settings</span>
+            </a>
+            
+            <a href="security.html" class="nav-item" id="navSecurity">
+                <div class="nav-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <span class="nav-text">Security</span>
+            </a>
+            
+            <a href="audit.html" class="nav-item" id="navAudit">
+                <div class="nav-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <span class="nav-text">Audit Log</span>
+            </a>
+            
+            <a href="integrations.html" class="nav-item" id="navIntegrations">
+                <div class="nav-icon">
+                    <i class="fas fa-plug"></i>
+                </div>
+                <span class="nav-text">Integrations</span>
+            </a>
+        </div>
+    </nav>
+    
+    <div class="sidebar-quick-access">
+        <div class="quick-access-title">Quick Access</div>
+        <div class="quick-access-items">
+            <a href="#" class="quick-access-item" onclick="goToRecent('invoice')">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Recent Invoices</span>
+            </a>
+            <a href="#" class="quick-access-item" onclick="goToRecent('contract')">
+                <i class="fas fa-file-contract"></i>
+                <span>Active Contracts</span>
+            </a>
+            <a href="#" class="quick-access-item" onclick="goToRecent('hr')">
+                <i class="fas fa-user-tie"></i>
+                <span>HR Documents</span>
+            </a>
+        </div>
+    </div>
+    
+    <div class="sidebar-footer">
+        <div class="storage-info">
+            <div class="storage-header">
+                <span>Storage</span>
+                <span id="storageUsed">1.2GB / 10GB</span>
+            </div>
+            <div class="storage-bar">
+                <div class="storage-progress" id="storageProgress" style="width: 12%"></div>
+            </div>
+            <div class="storage-upgrade" id="storageUpgrade">
+                <a href="#" onclick="upgradeStorage()">Upgrade storage</a>
+            </div>
+        </div>
+        
+        <div class="sidebar-actions">
+            <button class="sidebar-action" onclick="showHelp()" title="Help">
+                <i class="fas fa-question-circle"></i>
+            </button>
+            <button class="sidebar-action" onclick="toggleTheme()" title="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="sidebar-action" onclick="logout()" title="Logout">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Status Menu (hidden by default) -->
+    <div class="status-menu" id="statusMenu">
+        <div class="status-option" onclick="setStatus('online')">
+            <div class="status-indicator online"></div>
+            <span>Online</span>
+        </div>
+        <div class="status-option" onclick="setStatus('away')">
+            <div class="status-indicator away"></div>
+            <span>Away</span>
+        </div>
+        <div class="status-option" onclick="setStatus('busy')">
+            <div class="status-indicator busy"></div>
+            <span>Busy</span>
+        </div>
+        <div class="status-option" onclick="setStatus('offline')">
+            <div class="status-indicator offline"></div>
+            <span>Offline</span>
+        </div>
+    </div>
+</aside>
+
+<style>
+    /* Sidebar Styles */
+    .sidebar {
+        width: 280px;
+        background: white;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        transition: var(--transition);
+        z-index: 100;
+        height: 100vh;
+        position: fixed;
+        left: 0;
+        top: 0;
+    }
+    
+    .sidebar.collapsed {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar-header {
+        padding: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #eaeaea;
+    }
+    
+    .sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+    
+    .sidebar-brand i {
+        font-size: 1.5rem;
+    }
+    
+    .sidebar-toggle {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        color: var(--gray-color);
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 4px;
+        display: none;
+        transition: var(--transition);
+    }
+    
+    .sidebar-toggle:hover {
+        background-color: #f8f9fa;
+        color: var(--primary-color);
+    }
+    
+    .sidebar-user {
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        border-bottom: 1px solid #eaeaea;
+        position: relative;
+    }
+    
+    .user-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid rgba(67, 97, 238, 0.1);
+    }
+    
+    .user-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .user-info {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .user-name {
+        display: block;
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 0.25rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .user-company {
+        display: block;
+        font-size: 0.85rem;
+        color: var(--gray-color);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .user-status {
+        background: none;
+        border: none;
+        padding: 0.5rem;
+        cursor: pointer;
+        position: relative;
+    }
+    
+    .status-indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid white;
+        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+    }
+    
+    .status-indicator.online {
+        background-color: #10b981;
+    }
+    
+    .status-indicator.away {
+        background-color: #f59e0b;
+    }
+    
+    .status-indicator.busy {
+        background-color: #ef4444;
+    }
+    
+    .status-indicator.offline {
+        background-color: #9ca3af;
+    }
+    
+    .sidebar-search {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid #eaeaea;
+    }
+    
+    .search-input {
+        position: relative;
+    }
+    
+    .search-input i {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray-color);
+        font-size: 0.9rem;
+    }
+    
+    .search-input input {
+        width: 100%;
+        padding: 0.75rem 1rem 0.75rem 2.5rem;
+        border: 1px solid #eaeaea;
+        border-radius: var(--border-radius);
+        font-family: inherit;
+        font-size: 0.9rem;
+        transition: var(--transition);
+    }
+    
+    .search-input input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+    }
+    
+    .sidebar-nav {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1rem 0;
+    }
+    
+    .nav-section {
+        margin-bottom: 1.5rem;
+    }
+    
+    .nav-section-title {
+        padding: 0 1.5rem 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--gray-color);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .nav-item {
+        display: flex;
+        align-items: center;
+        padding: 0.75rem 1.5rem;
+        color: var(--gray-color);
+        text-decoration: none;
+        transition: var(--transition);
+        position: relative;
+        margin: 0.25rem 0;
+    }
+    
+    .nav-item:hover {
+        background-color: rgba(67, 97, 238, 0.05);
+        color: var(--primary-color);
+    }
+    
+    .nav-item.active {
+        background-color: rgba(67, 97, 238, 0.1);
+        color: var(--primary-color);
+        border-right: 3px solid var(--primary-color);
+    }
+    
+    .nav-icon {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+    }
+    
+    .nav-icon i {
+        font-size: 1.1rem;
+    }
+    
+    .nav-text {
+        flex: 1;
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+    
+    .nav-badge {
+        background-color: var(--primary-color);
+        color: white;
+        font-size: 0.7rem;
+        padding: 0.2rem 0.5rem;
+        border-radius: 10px;
+        min-width: 20px;
+        text-align: center;
+    }
+    
+    .nav-badge.processing {
+        background-color: var(--warning-color);
+    }
+    
+    .sidebar-quick-access {
+        padding: 1rem 1.5rem;
+        border-top: 1px solid #eaeaea;
+        border-bottom: 1px solid #eaeaea;
+    }
+    
+    .quick-access-title {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--gray-color);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.75rem;
+    }
+    
+    .quick-access-items {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .quick-access-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem;
+        color: var(--gray-color);
+        text-decoration: none;
+        border-radius: var(--border-radius);
+        transition: var(--transition);
+        font-size: 0.9rem;
+    }
+    
+    .quick-access-item:hover {
+        background-color: rgba(67, 97, 238, 0.05);
+        color: var(--primary-color);
+    }
+    
+    .quick-access-item i {
+        font-size: 0.9rem;
+        width: 20px;
+        text-align: center;
+    }
+    
+    .sidebar-footer {
+        padding: 1.5rem;
+        border-top: 1px solid #eaeaea;
+    }
+    
+    .storage-info {
+        margin-bottom: 1.5rem;
+    }
+    
+    .storage-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .storage-bar {
+        height: 6px;
+        background-color: #eaeaea;
+        border-radius: 3px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+    }
+    
+    .storage-progress {
+        height: 100%;
+        background-color: var(--primary-color);
+        border-radius: 3px;
+        transition: width 0.3s ease;
+    }
+    
+    .storage-upgrade {
+        text-align: center;
+    }
+    
+    .storage-upgrade a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    
+    .storage-upgrade a:hover {
+        text-decoration: underline;
+    }
+    
+    .sidebar-actions {
+        display: flex;
+        justify-content: space-around;
+    }
+    
+    .sidebar-action {
+        background: none;
+        border: none;
+        color: var(--gray-color);
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 4px;
+        transition: var(--transition);
+    }
+    
+    .sidebar-action:hover {
+        background-color: #f8f9fa;
+        color: var(--primary-color);
+    }
+    
+    /* Status Menu */
+    .status-menu {
+        position: absolute;
+        bottom: 100%;
+        right: 1.5rem;
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        padding: 0.5rem;
+        display: none;
+        z-index: 100;
+        min-width: 120px;
+    }
+    
+    .status-menu.show {
+        display: block;
+        animation: slideUp 0.2s ease;
+    }
+    
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .status-option {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: var(--transition);
+    }
+    
+    .status-option:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .status-option .status-indicator {
+        width: 10px;
+        height: 10px;
+        border: none;
+        box-shadow: none;
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 991px) {
+        .sidebar {
+            width: 100%;
+            transform: translateX(-100%);
+        }
+        
+        .sidebar.collapsed {
+            transform: translateX(0);
+        }
+        
+        .sidebar-toggle {
+            display: block;
+        }
+        
+        .sidebar-header {
+            padding: 1rem;
+        }
+        
+        .sidebar-user,
+        .sidebar-search,
+        .sidebar-quick-access {
+            padding: 1rem;
+        }
+        
+        .sidebar-nav {
+            padding: 0.5rem 0;
+        }
+        
+        .nav-section {
+            margin-bottom: 1rem;
+        }
+        
+        .nav-section-title {
+            padding: 0 1rem 0.5rem;
+        }
+        
+        .nav-item {
+            padding: 0.75rem 1rem;
+        }
+        
+        .sidebar-footer {
+            padding: 1rem;
+        }
+    }
+    
+    @media (max-width: 767px) {
+        .sidebar {
+            height: 100%;
+        }
+        
+        .nav-text {
+            font-size: 0.9rem;
+        }
+    }
+    
+    @media (max-width: 575px) {
+        .sidebar-brand span {
+            font-size: 1.1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .user-name {
+            font-size: 0.95rem;
+        }
+        
+        .user-company {
+            font-size: 0.8rem;
+        }
+    }
+</style>
+
+<script>
+    // Initialize sidebar functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        loadSidebarUserData();
+        updateActiveNavItem();
+        loadStorageInfo();
+        
+        // Initialize status menu
+        initializeStatusMenu();
+        
+        // Close status menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.user-status') && !event.target.closest('.status-menu')) {
+                document.getElementById('statusMenu').classList.remove('show');
+            }
+        });
+    });
+    
+    // Load user data for sidebar
+    function loadSidebarUserData() {
+        const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+        
+        if (userData.name) {
+            document.getElementById('sidebarUserName').textContent = userData.name;
+        }
+        
+        if (userData.company) {
+            document.getElementById('sidebarUserCompany').textContent = userData.company;
+        }
+        
+        if (userData.avatar) {
+            document.getElementById('sidebarUserAvatar').src = userData.avatar;
+        }
+    }
+    
+    // Update active navigation item based on current page
+    function updateActiveNavItem() {
+        const currentPage = window.location.pathname.split('/').pop();
+        const navItems = document.querySelectorAll('.nav-item');
+        
+        // Remove active class from all items
+        navItems.forEach(item => {
+            item.classList.remove('active');
+        });
+        
+        // Add active class to current page
+        let navId = '';
+        switch(currentPage) {
+            case 'dashboard.html':
+                navId = 'navDashboard';
+                break;
+            case 'documents.html':
+                navId = 'navDocuments';
+                break;
+            case 'workflows.html':
+                navId = 'navWorkflows';
+                break;
+            case 'templates.html':
+                navId = 'navTemplates';
+                break;
+            case 'shared.html':
+                navId = 'navShared';
+                break;
+            case 'team.html':
+                navId = 'navTeam';
+                break;
+            case 'settings.html':
+                navId = 'navSettings';
+                break;
+            // Add more cases as needed
+        }
+        
+        if (navId) {
+            document.getElementById(navId)?.classList.add('active');
+        }
+    }
+    
+    // Load storage information
+    function loadStorageInfo() {
+        // In production, fetch from API
+        const used = 1.2; // GB
+        const total = 10; // GB
+        const percent = (used / total) * 100;
+        
+        document.getElementById('storageUsed').textContent = `${used}GB / ${total}GB`;
+        document.getElementById('storageProgress').style.width = `${percent}%`;
+        
+        // Show upgrade option if storage is above 80%
+        if (percent > 80) {
+            document.getElementById('storageUpgrade').style.display = 'block';
+        }
+    }
+    
+    // Toggle sidebar visibility
+    function toggleSidebar() {
+        const sidebar = document.getElementById('mainSidebar');
+        sidebar.classList.toggle('collapsed');
+    }
+    
+    // Sidebar search
+    function sidebarSearch(event) {
+        if (event.key === 'Enter') {
+            const query = event.target.value.trim();
+            if (query) {
+                window.location.href = `/search?q=${encodeURIComponent(query)}`;
+            }
+        }
+    }
+    
+    // Initialize status menu
+    function initializeStatusMenu() {
+        const statusButton = document.querySelector('.user-status');
+        const statusMenu = document.getElementById('statusMenu');
+        
+        statusButton.addEventListener('click', function(e) {
+            e.stopPropagation();
+            statusMenu.classList.toggle('show');
+        });
+    }
+    
+    // Set user status
+    function setStatus(status) {
+        const indicator = document.querySelector('.status-indicator');
+        const statusMenu = document.getElementById('statusMenu');
+        
+        // Update indicator
+        indicator.className = 'status-indicator ' + status;
+        
+        // Update status in localStorage (or send to API)
+        localStorage.setItem('userStatus', status);
+        
+        // Close menu
+        statusMenu.classList.remove('show');
+        
+        // Show confirmation
+        showStatusNotification(`Status set to ${status}`);
+    }
+    
+    function toggleStatus() {
+        // This is handled by the click event on user-status button
+    }
+    
+    // Quick access functions
+    function goToRecent(type) {
+        let url = '';
+        switch(type) {
+            case 'invoice':
+                url = 'documents.html?folder=invoices&filter=recent';
+                break;
+            case 'contract':
+                url = 'documents.html?folder=contracts&filter=active';
+                break;
+            case 'hr':
+                url = 'documents.html?folder=hr&view=list';
+                break;
+        }
+        
+        if (url) {
+            window.location.href = url;
+        }
+    }
+    
+    // Upgrade storage
+    function upgradeStorage() {
+        window.location.href = 'billing.html?upgrade=storage';
+    }
+    
+    // Show help
+    function showHelp() {
+        window.open('https://help.dochub.com', '_blank');
+    }
+    
+    // Toggle theme
+    function toggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        // Update icon
+        const themeIcon = document.querySelector('[onclick="toggleTheme()"] i');
+        themeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        
+        showStatusNotification(`Switched to ${newTheme} theme`);
+    }
+    
+    // Logout
+    function logout() {
+        if (confirm('Are you sure you want to logout?')) {
+            localStorage.removeItem('userToken');
+            localStorage.removeItem('userData');
+            window.location.href = 'index.html';
+        }
+    }
+    
+    // Show status notification
+    function showStatusNotification(message) {
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.className = 'status-notification';
+        notification.textContent = message;
+        
+        // Add styles if not already present
+        if (!document.querySelector('#status-notification-styles')) {
+            const style = document.createElement('style');
+            style.id = 'status-notification-styles';
+            style.textContent = `
+                .status-notification {
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    background: var(--primary-color);
+                    color: white;
+                    padding: 0.75rem 1.5rem;
+                    border-radius: var(--border-radius);
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                    z-index: 9999;
+                    animation: slideInRight 0.3s ease;
+                }
+                
+                @keyframes slideInRight {
+                    from {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        document.body.appendChild(notification);
+        
+        // Remove after 3 seconds
+        setTimeout(() => {
+            notification.style.animation = 'slideOutRight 0.3s ease';
+            setTimeout(() => notification.remove(), 300);
+        }, 3000);
+    }
+    
+    // Check for saved theme preference
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    
+    // Set correct theme icon
+    const themeIcon = document.querySelector('[onclick="toggleTheme()"] i');
+    if (themeIcon) {
+        themeIcon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    }
+    
+    // Check for saved status
+    const savedStatus = localStorage.getItem('userStatus') || 'online';
+    const indicator = document.querySelector('.status-indicator');
+    if (indicator) {
+        indicator.className = 'status-indicator ' + savedStatus;
+    }
+</script>

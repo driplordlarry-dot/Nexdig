@@ -1,0 +1,89 @@
+@media (max-width: 1024px) {
+    .hero .container,
+    .contact-grid,
+    .schedule-grid,
+    .solution-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        order: -1;
+    }
+}
+
+@media (max-width: 820px) {
+    .mobile-menu-btn {
+        display: inline-grid;
+        place-items: center;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 0;
+        width: 100%;
+        background: #fff;
+        border-bottom: 1px solid #d8e0e3;
+        padding: 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-auth {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 640px) {
+    section {
+        padding: 2.6rem 0;
+    }
+
+    .hero,
+    .page-hero,
+    .pricing-hero,
+    .solutions-hero,
+    .contact-hero,
+    .demo-hero {
+        padding: 3.3rem 0 2.6rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons,
+    .cta-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-stats,
+    .schedule-stats,
+    .solution-stats {
+        flex-direction: column;
+    }
+
+    .plans-grid,
+    .features-grid,
+    .industry-grid,
+    .testimonial-grid,
+    .demos-grid,
+    .faq-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container,
+    .nav-container {
+        width: calc(100% - 1.2rem);
+    }
+}

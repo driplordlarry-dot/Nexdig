@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - DocHub</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-folder-open"></i>
+                <span>DocHub</span>
+            </a>
+            <div class="nav-menu">
+                <a href="/dashboard" class="active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="/documents"><i class="fas fa-file-alt"></i> Documents</a>
+                <a href="/workflows"><i class="fas fa-project-diagram"></i> Workflows</a>
+                <a href="/features"><i class="fas fa-star"></i> Features</a>
+                <div class="user-menu">
+                    <div class="user-avatar" aria-hidden="true"><i class="fas fa-user"></i></div>
+                    <div class="user-dropdown">
+                        <span id="userName">Loading...</span>
+                        <a href="/profile"><i class="fas fa-user"></i> Profile</a>
+                        <a href="/settings"><i class="fas fa-cog"></i> Settings</a>
+                        <div class="divider"></div>
+                        <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Quick Actions</h3>
+                <button class="sidebar-btn" id="uploadBtn">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Upload Document</span>
+                </button>
+                <button class="sidebar-btn" id="createWorkflowBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Create Workflow</span>
+                </button>
+                <button class="sidebar-btn" id="shareDocumentBtn">
+                    <i class="fas fa-share-alt"></i>
+                    <span>Share Document</span>
+                </button>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Recent Activity</h3>
+                <div class="activity-list" id="recentActivity">
+                    <!-- Activity items will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Storage</h3>
+                <div class="storage-info">
+                    <div class="storage-bar">
+                        <div class="storage-fill" id="storageFill"></div>
+                    </div>
+                    <div class="storage-stats">
+                        <span id="storageUsed">0 GB</span>
+                        <span id="storageTotal">5 GB</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Welcome back, <span id="greetingName">User</span>!</h1>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="Search documents, workflows, teams...">
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #e3f2fd;">
+                        <i class="fas fa-file-alt" style="color: #1976d2;"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalDocs">0</h3>
+                        <p>Total Documents</p>
+                        <span class="stat-change" id="docChange">+0 this week</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #e8f5e9;">
+                        <i class="fas fa-project-diagram" style="color: #388e3c;"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="activeWorkflows">0</h3>
+                        <p>Active Workflows</p>
+                        <span class="stat-change" id="workflowChange">+0 pending</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #fff3e0;">
+                        <i class="fas fa-share-alt" style="color: #f57c00;"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="sharedDocs">0</h3>
+                        <p>Shared Documents</p>
+                        <span class="stat-change" id="shareChange">+0 active</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #fce4ec;">
+                        <i class="fas fa-users" style="color: #c2185b;"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="teamMembers">1</h3>
+                        <p>Team Members</p>
+                        <span class="stat-change" id="teamChange">Just you</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Documents -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>Recent Documents</h2>
+                    <a href="/documents" class="view-all">View All →</a>
+                </div>
+                <div class="documents-grid" id="recentDocuments">
+                    <!-- Documents will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Active Workflows -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>Active Workflows</h2>
+                    <a href="/workflows" class="view-all">View All →</a>
+                </div>
+                <div class="workflows-list" id="workflowsList">
+                    <!-- Workflows will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="section">
+                <h2>Quick Links</h2>
+                <div class="quick-links">
+                    <a href="/templates" class="quick-link">
+                        <i class="fas fa-layer-group"></i>
+                        <span>Templates</span>
+                    </a>
+                    <a href="/reports" class="quick-link">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports</span>
+                    </a>
+                    <a href="/integrations" class="quick-link">
+                        <i class="fas fa-plug"></i>
+                        <span>Integrations</span>
+                    </a>
+                    <a href="/help" class="quick-link">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Help Center</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload Documents</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag and drop files here or click to browse</p>
+                    <input type="file" id="fileInput" multiple style="display: none;">
+                    <button class="btn btn-secondary" id="browseBtn">Browse Files</button>
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <!-- Progress will be shown here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/scripts/auth.js"></script>
+    <script src="/scripts/dashboard.js"></script>
+    <script>
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            checkAuth();
+            
+            // Load dashboard data
+            loadDashboardData();
+            
+            // Setup event listeners
+            setupEventListeners();
+        });
+        
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/check-auth');
+                const data = await response.json();
+                
+                if (!data.authenticated) {
+                    window.location.href = '/login';
+                } else {
+                    document.getElementById('userName').textContent = data.user.name;
+                    document.getElementById('greetingName').textContent = data.user.name.split(' ')[0];
+                }
+            } catch (error) {
+                console.error('Auth check failed:', error);
+                window.location.href = '/login';
+            }
+        }
+        
+        async function loadDashboardData() {
+            try {
+                // Load stats
+                const statsResponse = await fetch('/api/documents/stats');
+                if (statsResponse.ok) {
+                    const stats = await statsResponse.json();
+                    updateStats(stats);
+                }
+                
+                // Load recent documents
+                const docsResponse = await fetch('/api/documents?per_page=8');
+                if (docsResponse.ok) {
+                    const docs = await docsResponse.json();
+                    displayRecentDocuments(docs.documents);
+                }
+                
+                // Load recent activity
+                loadRecentActivity();
+                
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+        
+        function updateStats(stats) {
+            document.getElementById('totalDocs').textContent = stats.total_documents || 0;
+            document.getElementById('storageUsed').textContent = (stats.storage_used_mb / 1024).toFixed(1) + ' GB';
+            document.getElementById('storageFill').style.width = Math.min((stats.storage_used_mb / (5 * 1024)) * 100, 100) + '%';
+        }
+        
+        function displayRecentDocuments(documents) {
+            const container = document.getElementById('recentDocuments');
+            if (!container) return;
+            
+            if (!documents || documents.length === 0) {
+                container.innerHTML = '<p class="empty">No documents yet. Upload your first document!</p>';
+                return;
+            }
+            
+            container.innerHTML = documents.map(doc => `
+                <div class="document-card" data-id="${doc.id}">
+                    <div class="doc-icon">
+                        <i class="fas fa-file-${getFileIcon(doc.file_type)}"></i>
+                    </div>
+                    <div class="doc-info">
+                        <h4>${doc.title}</h4>
+                        <p>${formatFileSize(doc.file_size)} - ${formatDate(doc.created_at)}</p>
+                        <div class="doc-tags">
+                            ${doc.tags ? doc.tags.map(tag => `<span class="tag">${tag}</span>`).join('') : ''}
+                        </div>
+                    </div>
+                    <div class="doc-actions">
+                        <button class="btn-icon" onclick="viewDocument(${doc.id})">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function loadRecentActivity() {
+            // This would be populated from an API endpoint
+            const activities = [
+                { action: 'uploaded', file: 'Invoice_001.pdf', time: '2 hours ago' },
+                { action: 'shared', file: 'Contract.docx', with: 'john@example.com', time: '1 day ago' },
+                { action: 'approved', workflow: 'Invoice Approval', time: '2 days ago' }
+            ];
+            
+            const container = document.getElementById('recentActivity');
+            container.innerHTML = activities.map(activity => `
+                <div class="activity-item">
+                    <i class="fas fa-${getActivityIcon(activity.action)}"></i>
+                    <div class="activity-details">
+                        <p>You ${activity.action} ${activity.file || activity.workflow}</p>
+                        <small>${activity.time}</small>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function setupEventListeners() {
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+            
+            // Upload
+            document.getElementById('uploadBtn').addEventListener('click', showUploadModal);
+            
+            // Search
+            document.getElementById('globalSearch').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchDocuments(this.value);
+                }
+            });
+        }
+        
+        async function logout() {
+            try {
+                await fetch('/api/auth/logout', { method: 'POST' });
+                window.location.href = '/login';
+            } catch (error) {
+                console.error('Logout failed:', error);
+            }
+        }
+        
+        function showUploadModal() {
+            document.getElementById('uploadModal').style.display = 'block';
+            setupUploadModal();
+        }
+        
+        function setupUploadModal() {
+            const modal = document.getElementById('uploadModal');
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const browseBtn = document.getElementById('browseBtn');
+            
+            browseBtn.addEventListener('click', () => fileInput.click());
+            
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                handleFiles(e.dataTransfer.files);
+            });
+            
+            fileInput.addEventListener('change', (e) => {
+                handleFiles(e.target.files);
+            });
+            
+            modal.querySelector('.modal-close').addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+        }
+        
+        async function handleFiles(files) {
+            const progressDiv = document.getElementById('uploadProgress');
+            progressDiv.style.display = 'block';
+            progressDiv.innerHTML = '';
+            
+            for (let file of files) {
+                await uploadFile(file);
+            }
+            
+            // Refresh dashboard
+            setTimeout(() => {
+                loadDashboardData();
+                document.getElementById('uploadModal').style.display = 'none';
+            }, 1000);
+        }
+        
+        async function uploadFile(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            try {
+                const response = await fetch('/api/documents/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Upload failed');
+                }
+                
+                return await response.json();
+            } catch (error) {
+                console.error('Upload error:', error);
+                throw error;
+            }
+        }
+        
+        function viewDocument(id) {
+            window.location.href = `/documents/${id}`;
+        }
+        
+        function searchDocuments(query) {
+            window.location.href = `/documents?search=${encodeURIComponent(query)}`;
+        }
+        
+        // Helper functions
+        function getFileIcon(fileType) {
+            const icons = {
+                'pdf': 'pdf',
+                'doc': 'word',
+                'docx': 'word',
+                'xls': 'excel',
+                'xlsx': 'excel',
+                'jpg': 'image',
+                'png': 'image',
+                'txt': 'alt'
+            };
+            return icons[fileType] || 'alt';
+        }
+        
+        function getActivityIcon(action) {
+            const icons = {
+                'uploaded': 'cloud-upload-alt',
+                'shared': 'share-alt',
+                'approved': 'check-circle'
+            };
+            return icons[action] || 'bell';
+        }
+        
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString();
+        }
+    </script>
+    <script src="/scripts/utils.js"></script></body>
+</html>

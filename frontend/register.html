@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - DocHub</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-left">
+            <a href="/" class="back-home-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            <a href="/" class="auth-logo">
+                <i class="fas fa-folder-open"></i>
+                <span>DocHub</span>
+            </a>
+            <div class="auth-content">
+                <h1>Join Thousands of Organized Businesses</h1>
+                <p>Start your 14-day free trial. No credit card required.</p>
+                <div class="auth-features">
+                    <div class="auth-feature">
+                        <i class="fas fa-cloud"></i>
+                        <div>
+                            <h4>5GB Free Storage</h4>
+                            <p>Enough for thousands of documents</p>
+                        </div>
+                    </div>
+                    <div class="auth-feature">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h4>Up to 3 Team Members</h4>
+                            <p>Perfect for small teams</p>
+                        </div>
+                    </div>
+                    <div class="auth-feature">
+                        <i class="fas fa-project-diagram"></i>
+                        <div>
+                            <h4>Unlimited Workflows</h4>
+                            <p>Automate your processes</p>
+                        </div>
+                    </div>
+                    <div class="auth-feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h4>Enterprise Security</h4>
+                            <p>Bank-level encryption</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <h2>Create Your Free Account</h2>
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                        <div class="error-message" id="nameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company Name (Optional)</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-input">
+                            <input type="password" id="password" name="password" required>
+                            <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-requirements">
+                            <p>Password must contain:</p>
+                            <ul>
+                                <li id="req-length">At least 8 characters</li>
+                                <li id="req-uppercase">One uppercase letter</li>
+                                <li id="req-number">One number</li>
+                            </ul>
+                        </div>
+                        <div class="error-message" id="passwordError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="password-input">
+                            <input type="password" id="confirmPassword" name="confirmPassword" required>
+                            <button type="button" class="password-toggle" aria-label="Toggle confirm password visibility">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="confirmPasswordError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox">
+                            <input type="checkbox" name="terms" required>
+                            <span>I agree to the <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a></span>
+                        </label>
+                        <div class="error-message" id="termsError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox">
+                            <input type="checkbox" name="newsletter" checked>
+                            <span>Send me product updates and tips</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span id="submitText">Create Free Account</span>
+                        <div class="spinner hidden" id="spinner"></div>
+                    </button>
+                    <div class="error-message" id="formError"></div>
+                </form>
+                <div class="auth-divider">
+                    <span>Or sign up with</span>
+                </div>
+                <div class="social-auth">
+                    <button type="button" class="social-btn google-btn" data-provider="google">
+                        <i class="fab fa-google"></i>
+                        <span>Google</span>
+                    </button>
+                </div>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="/login">Sign in here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/scripts/auth.js"></script>
+    <script src="/scripts/utils.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registerForm');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const termsCheckbox = document.querySelector('input[name="terms"]');
+            
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+            const confirmPasswordError = document.getElementById('confirmPasswordError');
+            const termsError = document.getElementById('termsError');
+            const formError = document.getElementById('formError');
+            const submitText = document.getElementById('submitText');
+            const spinner = document.getElementById('spinner');
+            const socialButtons = document.querySelectorAll('.social-btn[data-provider]');
+
+            const params = new URLSearchParams(window.location.search);
+            const oauthError = params.get('oauth_error');
+            if (oauthError) {
+                formError.textContent = oauthError;
+            }
+
+            // Password validation indicators
+            const reqLength = document.getElementById('req-length');
+            const reqUppercase = document.getElementById('req-uppercase');
+            const reqNumber = document.getElementById('req-number');
+
+            if (window.setupPasswordToggles) window.setupPasswordToggles();
+
+            // Real-time password validation
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                
+                // Check length
+                if (password.length >= 8) {
+                    reqLength.style.color = 'green';
+                } else {
+                    reqLength.style.color = 'inherit';
+                }
+                
+                // Check uppercase
+                if (/[A-Z]/.test(password)) {
+                    reqUppercase.style.color = 'green';
+                } else {
+                    reqUppercase.style.color = 'inherit';
+                }
+                
+                // Check number
+                if (/\d/.test(password)) {
+                    reqNumber.style.color = 'green';
+                } else {
+                    reqNumber.style.color = 'inherit';
+                }
+            });
+
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Reset errors
+                nameError.textContent = '';
+                emailError.textContent = '';
+                passwordError.textContent = '';
+                confirmPasswordError.textContent = '';
+                termsError.textContent = '';
+                formError.textContent = '';
+                
+                // Validate
+                let isValid = true;
+                
+                if (!nameInput.value.trim()) {
+                    nameError.textContent = 'Name is required';
+                    isValid = false;
+                }
+                
+                if (!emailInput.value) {
+                    emailError.textContent = 'Email is required';
+                    isValid = false;
+                } else if (!/\S+@\S+\.\S+/.test(emailInput.value)) {
+                    emailError.textContent = 'Please enter a valid email';
+                    isValid = false;
+                }
+                
+                if (!passwordInput.value) {
+                    passwordError.textContent = 'Password is required';
+                    isValid = false;
+                } else if (passwordInput.value.length < 8) {
+                    passwordError.textContent = 'Password must be at least 8 characters';
+                    isValid = false;
+                } else if (!/[A-Z]/.test(passwordInput.value)) {
+                    passwordError.textContent = 'Password must contain at least one uppercase letter';
+                    isValid = false;
+                } else if (!/\d/.test(passwordInput.value)) {
+                    passwordError.textContent = 'Password must contain at least one number';
+                    isValid = false;
+                }
+                
+                if (!confirmPasswordInput.value) {
+                    confirmPasswordError.textContent = 'Please confirm your password';
+                    isValid = false;
+                } else if (passwordInput.value !== confirmPasswordInput.value) {
+                    confirmPasswordError.textContent = 'Passwords do not match';
+                    isValid = false;
+                }
+                
+                if (!termsCheckbox.checked) {
+                    termsError.textContent = 'You must agree to the terms and conditions';
+                    isValid = false;
+                }
+                
+                if (!isValid) return;
+                
+                // Show loading
+                submitText.classList.add('hidden');
+                spinner.classList.remove('hidden');
+                
+                try {
+                    const response = await fetch('/api/auth/register', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            name: nameInput.value,
+                            email: emailInput.value,
+                            password: passwordInput.value,
+                            company: document.getElementById('company').value
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (response.ok) {
+                        // Store tokens
+                        localStorage.setItem('access_token', data.access_token);
+                        localStorage.setItem('refresh_token', data.refresh_token);
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                        
+                        // Redirect to dashboard
+                        window.location.href = '/dashboard';
+                    } else {
+                        formError.textContent = data.error || 'Registration failed';
+                    }
+                } catch (error) {
+                    formError.textContent = 'Network error. Please try again.';
+                } finally {
+                    // Hide loading
+                    submitText.classList.remove('hidden');
+                    spinner.classList.add('hidden');
+                }
+            });
+
+            socialButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const provider = this.dataset.provider;
+                    if (!provider) return;
+                    window.location.href = `/api/auth/oauth/${provider}/start?next=${encodeURIComponent('/dashboard')}`;
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>

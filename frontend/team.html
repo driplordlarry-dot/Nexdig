@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team - DocHub</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+</head>
+<body>
+  <main class="container" style="padding:2rem 0;">
+    <h1>Team Management</h1>
+    <p>Invite members securely and manage their roles by company.</p>
+
+    <section class="feature-card" style="max-width:900px; margin-bottom: 1rem;">
+      <h3>Invite Member</h3>
+      <form id="inviteForm" style="display:flex; gap:8px; flex-wrap: wrap;">
+        <input id="invite_email" type="email" placeholder="member@example.com" required style="min-width:260px;">
+        <select id="invite_role">
+          <option value="user">User</option>
+          <option value="org_admin">Admin</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Invite</button>
+      </form>
+      <p class="mt-1" style="margin-bottom:6px;">This sends an expiring secure invite link. The member sets their own password.</p>
+      <p id="inviteHint" class="mt-1" style="margin-bottom:0;"></p>
+    </section>
+
+    <section class="feature-card" style="max-width:900px; margin-bottom: 1rem;">
+      <h3>Pending Invites</h3>
+      <div style="overflow-x:auto;">
+        <table id="inviteTable" style="width:100%; min-width:700px;">
+          <thead><tr><th>Email</th><th>Role</th><th>Status</th><th>Expires</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="feature-card" style="max-width:900px;">
+      <h3>Current Team</h3>
+      <div style="overflow-x:auto;">
+        <table id="teamTable" style="width:100%; min-width:700px;">
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Plan</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="mt-2"><a href="/dashboard" class="btn btn-outline">Back to Dashboard</a></div>
+  </main>
+
+  <script src="/scripts/utils.js"></script>
+  <script>
+    let currentProfile = null;
+
+    function formatDate(dateString) {
+      if (!dateString) return '-';
+      const d = new Date(dateString);
+      if (Number.isNaN(d.getTime())) return '-';
+      return d.toLocaleString();
+    }
+
+    async function getProfile() {
+      const r = await fetch('/api/auth/profile', { credentials: 'include' });
+      return r.ok ? r.json() : null;
+    }
+
+    function canEditPlan(profile) {
+      return !!profile && profile.role === 'super_admin';
+    }
+
+    async function loadTeam() {
+      const tbody = document.querySelector('#teamTable tbody');
+      tbody.innerHTML = '<tr><td colspan="6">Loading...</td></tr>';
+      const profile = currentProfile || await getProfile();
+      if (!profile) {
+        tbody.innerHTML = '<tr><td colspan="6">Unable to load profile.</td></tr>';
+        return;
+      }
+
+      const res = await fetch('/api/admin/users', { credentials: 'include' });
+      if (!res.ok) {
+        tbody.innerHTML = `<tr><td colspan="6">Team management requires admin access. Logged in as: ${profile.email}</td></tr>`;
+        return;
+      }
+
+      const data = await res.json();
+      const companyUsers = (data.users || []).filter(u => (u.company || '') === (profile.company || ''));
+      const users = companyUsers.length ? companyUsers : (data.users || []);
+      tbody.innerHTML = users.map(u => `
+        <tr>
+          <td>${u.name || ''}</td>
+          <td>${u.email || ''}</td>
+          <td>
+            <select data-id="${u.id}" data-field="role">
+              <option value="user" ${u.role === 'user' ? 'selected' : ''}>User</option>
+              <option value="org_admin" ${u.role === 'org_admin' || u.role === 'admin' ? 'selected' : ''}>Admin</option>
+            </select>
+          </td>
+          <td>
+            <select data-id="${u.id}" data-field="plan">
+              <option value="free" ${u.plan === 'free' ? 'selected' : ''}>Free</option>
+              <option value="pro" ${u.plan === 'pro' ? 'selected' : ''}>Pro</option>
+              <option value="business" ${u.plan === 'business' ? 'selected' : ''}>Business</option>
+            </select>
+          </td>
+          <td>${u.is_active ? 'Active' : 'Inactive'}</td>
+          <td><button class="btn btn-outline" onclick="saveMember(${u.id})">Save</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="6">No team users found.</td></tr>';
+
+      if (!canEditPlan(profile)) {
+        document.querySelectorAll("select[data-field='plan']").forEach((el) => {
+          el.disabled = true;
+          el.title = 'Only super admins can change plans.';
+        });
+      }
+    }
+
+    async function loadInvites() {
+      const tbody = document.querySelector('#inviteTable tbody');
+      tbody.innerHTML = '<tr><td colspan="5">Loading...</td></tr>';
+      const res = await fetch('/api/admin/invitations', { credentials: 'include' });
+      if (!res.ok) {
+        tbody.innerHTML = '<tr><td colspan="5">Unable to load invites.</td></tr>';
+        return;
+      }
+      const data = await res.json();
+      const invites = (data.invitations || []).filter(i => i.status === 'pending' || i.status === 'expired');
+      tbody.innerHTML = invites.map(i => `
+        <tr>
+          <td>${i.email || ''}</td>
+          <td>${i.role || ''}</td>
+          <td>${i.status || ''}</td>
+          <td>${formatDate(i.expires_at)}</td>
+          <td>
+            ${i.status === 'pending' ? `<button class="btn btn-outline" onclick="revokeInvite(${i.id})">Revoke</button>` : '-'}
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="5">No pending invites.</td></tr>';
+    }
+
+    async function saveMember(userId) {
+      const role = document.querySelector(`select[data-id='${userId}'][data-field='role']`).value;
+      const plan = document.querySelector(`select[data-id='${userId}'][data-field='plan']`).value;
+      const payload = { role };
+      if (canEditPlan(currentProfile)) payload.plan = plan;
+      const res = await fetch(`/api/admin/users/${userId}`, {
+        method: 'PUT',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      alert(res.ok ? 'Member updated.' : (data.error || 'Failed to update member'));
+      if (res.ok) loadTeam();
+    }
+
+    async function revokeInvite(inviteId) {
+      if (!confirm('Revoke this invite?')) return;
+      const res = await fetch(`/api/admin/invitations/${inviteId}`, {
+        method: 'DELETE',
+        credentials: 'include'
+      });
+      const data = await res.json();
+      alert(res.ok ? 'Invite revoked.' : (data.error || 'Failed to revoke invite'));
+      if (res.ok) loadInvites();
+    }
+
+    const inviteFormEl = document.getElementById('inviteForm');
+    const inviteEmailEl = document.getElementById('invite_email');
+    const inviteRoleEl = document.getElementById('invite_role');
+    const inviteHintEl = document.getElementById('inviteHint');
+
+    inviteFormEl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = inviteEmailEl.value.trim();
+      const role = inviteRoleEl.value;
+
+      const res = await fetch('/api/admin/invitations', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          role,
+          company: currentProfile?.company || '',
+          organization_type: currentProfile?.organization_type || 'general'
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        inviteHintEl.textContent = data.error || 'Invitation failed.';
+        return;
+      }
+
+      const inviteUrl = data?.invitation?.invite_url || '';
+      inviteHintEl.innerHTML = data.email_sent
+        ? `Invite sent to ${email}.`
+        : `Invite created. Share this link: <a href="${inviteUrl}" target="_blank" rel="noopener">${inviteUrl}</a>`;
+      inviteFormEl.reset();
+      loadInvites();
+    });
+
+    (async () => {
+      currentProfile = await getProfile();
+      await loadTeam();
+      await loadInvites();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accept Invite - DocHub</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+</head>
+<body>
+  <main class="container" style="padding:2rem 0; max-width:760px;">
+    <h1>Accept Team Invite</h1>
+    <p id="inviteMeta">Validating invite...</p>
+
+    <section class="feature-card" style="max-width:700px;">
+      <form id="acceptForm">
+        <div class="form-group">
+          <label for="invite_email">Email</label>
+          <input id="invite_email" type="email" disabled>
+        </div>
+        <div class="form-group">
+          <label for="invite_name">Full name</label>
+          <input id="invite_name" type="text" required>
+        </div>
+        <div class="form-group">
+          <label for="invite_password">Password</label>
+          <input id="invite_password" type="password" required>
+        </div>
+        <div class="form-group">
+          <label for="invite_password_confirm">Confirm password</label>
+          <input id="invite_password_confirm" type="password" required>
+        </div>
+        <button id="acceptBtn" class="btn btn-primary" type="submit">Join Team</button>
+      </form>
+      <p id="acceptHint" class="mt-1"></p>
+    </section>
+
+    <div class="mt-2"><a href="/login" class="btn btn-outline">Back to Login</a></div>
+  </main>
+
+  <script src="/scripts/utils.js"></script>
+  <script>
+    const token = (location.pathname.split('/').pop() || '').trim();
+
+    async function loadInvite() {
+      const meta = document.getElementById('inviteMeta');
+      const emailInput = document.getElementById('invite_email');
+      const res = await fetch(`/api/auth/invite/${encodeURIComponent(token)}`);
+      const data = await res.json();
+      if (!res.ok) {
+        meta.textContent = data.error || 'Invalid invite link.';
+        document.getElementById('acceptBtn').disabled = true;
+        return;
+      }
+      emailInput.value = data.email || '';
+      meta.textContent = `You were invited as ${data.role}. Invite expires: ${new Date(data.expires_at).toLocaleString()}.`;
+    }
+
+    document.getElementById('acceptForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const hint = document.getElementById('acceptHint');
+      hint.textContent = '';
+
+      const name = document.getElementById('invite_name').value.trim();
+      const password = document.getElementById('invite_password').value;
+      const confirm = document.getElementById('invite_password_confirm').value;
+      if (!name) {
+        hint.textContent = 'Name is required.';
+        return;
+      }
+      if (password !== confirm) {
+        hint.textContent = 'Passwords do not match.';
+        return;
+      }
+
+      const res = await fetch('/api/auth/invite/accept', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ token, name, password })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        hint.textContent = data.error || 'Unable to accept invite.';
+        return;
+      }
+      hint.textContent = 'Invite accepted. Redirecting to dashboard...';
+      setTimeout(() => { window.location.href = '/dashboard'; }, 700);
+    });
+
+    loadInvite();
+  </script>
+</body>
+</html>

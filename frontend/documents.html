@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents - DocHub</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="/dashboard" class="logo"><i class="fas fa-folder-open"></i><span>DocHub</span></a>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <h3>MAIN</h3>
+                <a href="/dashboard" class="nav-link"><i class="fas fa-home"></i><span>Dashboard</span></a>
+                <a href="/documents" class="nav-link active"><i class="fas fa-file-alt"></i><span>Documents</span></a>
+                <a href="/workflows" class="nav-link"><i class="fas fa-project-diagram"></i><span>Workflows</span></a>
+                <a href="/templates" class="nav-link"><i class="fas fa-layer-group"></i><span>Templates</span></a>
+                <a href="/shared" class="nav-link"><i class="fas fa-share-alt"></i><span>Shared</span></a>
+            </div>
+            <div class="nav-section">
+                <h3>ORGANIZE</h3>
+                <a href="/categories" class="nav-link"><i class="fas fa-folder"></i><span>Categories</span></a>
+                <a href="/tags" class="nav-link"><i class="fas fa-tags"></i><span>Tags</span></a>
+                <a href="/trash" class="nav-link"><i class="fas fa-trash"></i><span>Trash</span></a>
+            </div>
+            <div class="nav-section">
+                <h3>SETTINGS</h3>
+                <a href="/profile" class="nav-link"><i class="fas fa-user"></i><span>Profile</span></a>
+                <a href="/team" class="nav-link"><i class="fas fa-users"></i><span>Team</span></a>
+                <a href="/settings" class="nav-link"><i class="fas fa-cog"></i><span>Settings</span></a>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="btn-logout"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search documents..." id="searchInput">
+            </div>
+            <div class="top-bar-actions">
+                <button class="btn-upload" id="uploadBtn" type="button" onclick="quickUpload()"><i class="fas fa-cloud-upload-alt"></i><span>Upload</span></button>
+            </div>
+        </header>
+
+        <div class="documents-content">
+            <div class="documents-header">
+                <h1>Documents</h1>
+                <div class="view-controls">
+                    <button class="view-btn active" data-view="grid"><i class="fas fa-th-large"></i></button>
+                    <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+                </div>
+            </div>
+
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <select id="categoryFilter" class="filter-select"><option value="all">All Categories</option></select>
+                    <select id="sortFilter" class="filter-select">
+                        <option value="created_at:desc">Newest First</option>
+                        <option value="created_at:asc">Oldest First</option>
+                        <option value="name:asc">Name A-Z</option>
+                        <option value="name:desc">Name Z-A</option>
+                        <option value="size:desc">Largest First</option>
+                        <option value="size:asc">Smallest First</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="documents-container">
+                <div class="documents-grid" id="documentsGrid"></div>
+                <div class="documents-list hidden" id="documentsList"></div>
+            </div>
+
+            <div class="pagination" id="pagination"></div>
+
+            <div class="empty-state hidden" id="emptyState">
+                <i class="fas fa-file-upload"></i>
+                <h3>No documents found</h3>
+                <p>Upload your first document or adjust your filters.</p>
+                <button class="btn btn-primary" id="uploadEmptyBtn" type="button" onclick="quickUpload()"><i class="fas fa-cloud-upload-alt"></i> Upload Files</button>
+            </div>
+        </div>
+    </main>
+
+    <input type="file" id="quickUploadInput" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.png,.jpg,.jpeg" style="display:none;">
+
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload Documents</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag and drop files here, or click Browse Files Here.</p>
+                </div>
+                <input type="file" id="fileInput" multiple style="display:none;">
+                <button class="btn btn-secondary mt-2" id="browseBtn">Browse Files Here</button>
+                <div class="upload-progress" id="uploadProgress" style="display:none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="context-menu" id="contextMenu">
+        <div class="context-menu-item" data-action="preview"><i class="fas fa-eye"></i><span>Preview</span></div>
+        <div class="context-menu-item" data-action="download"><i class="fas fa-download"></i><span>Download</span></div>
+        <div class="context-menu-item" data-action="share"><i class="fas fa-share-alt"></i><span>Share</span></div>
+        <div class="context-menu-item" data-action="rename"><i class="fas fa-edit"></i><span>Rename</span></div>
+        <div class="context-menu-divider"></div>
+        <div class="context-menu-item" data-action="delete"><i class="fas fa-trash"></i><span>Delete</span></div>
+    </div>
+
+    <div class="modal" id="shareModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Share Document</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group"><label>Document</label><input type="text" id="shareDocName" readonly></div>
+                <div class="form-group"><label>Email</label><input type="email" id="shareEmail" placeholder="name@example.com"></div>
+                <div class="form-group"><label>Permission</label><select id="sharePermission"><option value="view">Viewer (can view)</option><option value="edit">Editor (can edit)</option><option value="comment">Commenter (can comment)</option></select></div>
+                <div class="form-group"><label>Expires in</label><select id="shareExpiry"><option value="1">1 day</option><option value="7" selected>7 days</option><option value="30">30 days</option><option value="never">Never</option></select></div>
+                <button class="btn btn-primary btn-block" id="shareSubmitBtn">Get Share Link</button>
+                <div class="share-link" id="shareLinkContainer" style="display:none; margin-top: 10px;">
+                    <label>Share link</label>
+                    <div class="link-container">
+                        <input type="text" id="shareLink" readonly>
+                        <button class="btn-icon" id="copyShareLinkBtn"><i class="fas fa-copy"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/scripts/utils.js"></script>
+    <script src="/scripts/auth.js"></script>
+    <script src="/scripts/document-manager.js"></script>
+    <script>
+        async function uploadFilesFallback(files) {
+            if (!files || !files.length) return;
+            for (const file of files) {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('title', file.name);
+                const res = await fetch('/api/documents/upload', {
+                    method: 'POST',
+                    credentials: 'include',
+                    body: formData
+                });
+                if (!res.ok) {
+                    const data = await res.json().catch(() => ({}));
+                    alert(data.error || 'Upload failed');
+                    return;
+                }
+            }
+            alert('Upload complete');
+            if (window.DocumentManager && typeof DocumentManager.loadDocuments === 'function') {
+                DocumentManager.loadDocuments();
+            } else {
+                window.location.reload();
+            }
+        }
+
+        function quickUpload() {
+            const input = document.getElementById('quickUploadInput');
+            if (!input) return;
+            input.click();
+        }
+
+        function openUploadModal() {
+            const modal = document.getElementById('uploadModal');
+            if (window.DocumentManager && typeof DocumentManager.showUploadModal === 'function') {
+                DocumentManager.showUploadModal();
+            } else if (modal) {
+                modal.style.display = 'flex';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) logoutBtn.addEventListener('click', () => Auth.logout());
+            const quickInput = document.getElementById('quickUploadInput');
+            if (quickInput) {
+                quickInput.addEventListener('change', async (e) => {
+                    const files = e.target.files;
+                    if (window.DocumentManager && typeof DocumentManager.handleFiles === 'function') {
+                        DocumentManager.handleFiles(files);
+                    } else {
+                        await uploadFilesFallback(files);
+                    }
+                    quickInput.value = '';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

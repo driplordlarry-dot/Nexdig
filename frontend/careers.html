@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers - DocHub</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .careers-page { min-height: 100vh; background: linear-gradient(180deg, #f6faf7 0%, #fff 36%); }
+        .topbar { border-bottom: 1px solid #e4ece8; background: #fff; }
+        .topbar .inner { max-width: 1100px; margin: 0 auto; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .topbar .logo { text-decoration: none; color: #11324b; font-weight: 700; display: flex; gap: .5rem; align-items: center; }
+        .hero { max-width: 1100px; margin: 0 auto; padding: 2.4rem 1rem 1rem; }
+        .hero h1 { margin: 0 0 .5rem; font-size: 2.2rem; color: #0f3149; }
+        .hero p { margin: 0; color: #3f566d; max-width: 760px; }
+        .grid { max-width: 1100px; margin: 0 auto; padding: 0 1rem 2.6rem; display: grid; gap: .9rem; grid-template-columns: repeat(2, minmax(0,1fr)); }
+        .card { background: #fff; border: 1px solid #e2ebe7; border-radius: 14px; padding: 1rem; }
+        .card h2 { margin: 0 0 .55rem; color: #143850; font-size: 1.18rem; }
+        .card p, .card li { color: #2f4760; line-height: 1.6; }
+        .wide { grid-column: 1 / -1; }
+        .role { border: 1px solid #dbe7e2; border-radius: 12px; padding: .8rem; margin-bottom: .6rem; }
+        .role h3 { margin: 0 0 .3rem; font-size: 1rem; color: #18415d; }
+        .role small { color: #597185; }
+        @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="careers-page">
+    <header class="topbar">
+        <div class="inner">
+            <a href="/" class="logo"><i class="fas fa-folder-open"></i> <span>DocHub</span></a>
+            <a href="/" class="btn btn-outline">Back to Home</a>
+        </div>
+    </header>
+    <section class="hero">
+        <h1>Careers at DocHub</h1>
+        <p>We are building tools that make document operations more secure, more transparent, and easier to manage.</p>
+    </section>
+    <section class="grid">
+        <article class="card">
+            <h2><i class="fas fa-users"></i> Team Culture</h2>
+            <ul>
+                <li>Ownership mindset and clear accountability.</li>
+                <li>Product decisions grounded in customer workflows.</li>
+                <li>Low-ego collaboration across design, engineering, and operations.</li>
+            </ul>
+        </article>
+        <article class="card">
+            <h2><i class="fas fa-gift"></i> Benefits</h2>
+            <ul>
+                <li>Competitive compensation.</li>
+                <li>Flexible work model.</li>
+                <li>Learning and development budget.</li>
+                <li>Modern tools and engineering-first environment.</li>
+            </ul>
+        </article>
+        <article class="card wide">
+            <h2><i class="fas fa-briefcase"></i> Open Roles</h2>
+            <div class="role">
+                <h3>Frontend Engineer</h3>
+                <small>Product Engineering | Full-time</small>
+                <p>Build reliable interfaces for workflows, permissions, and document operations.</p>
+            </div>
+            <div class="role">
+                <h3>Backend Engineer</h3>
+                <small>Platform Engineering | Full-time</small>
+                <p>Design secure APIs, auth flows, and scalable document processing services.</p>
+            </div>
+            <div class="role">
+                <h3>Customer Success Specialist</h3>
+                <small>Customer Experience | Full-time</small>
+                <p>Guide onboarding, adoption, and operational rollout for new customers.</p>
+            </div>
+        </article>
+        <article class="card wide">
+            <h2><i class="fas fa-route"></i> Hiring Process</h2>
+            <p>Application review -> Intro call -> Technical or role interview -> Final conversation -> Offer.</p>
+            <p>To apply, use the <a href="/contact">contact page</a> and include your resume and role of interest.</p>
+        </article>
+    </section>
+    <script src="/scripts/utils.js"></script></body>
+</html>

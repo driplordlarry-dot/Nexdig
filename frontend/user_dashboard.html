@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - DocHub</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="/dashboard" class="logo">
+                <i class="fas fa-folder-open"></i>
+                <span>DocHub</span>
+            </a>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <h3>MAIN</h3>
+                <a href="/dashboard" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/documents" class="nav-link">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Documents</span>
+                </a>
+                <a href="/workflows" class="nav-link">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Workflows</span>
+                </a>
+                <a href="/templates" class="nav-link">
+                    <i class="fas fa-layer-group"></i>
+                    <span>Templates</span>
+                </a>
+                <a href="/shared" class="nav-link">
+                    <i class="fas fa-share-alt"></i>
+                    <span>Shared</span>
+                </a>
+            </div>
+            <div class="nav-section">
+                <h3>ORGANIZE</h3>
+                <a href="/categories" class="nav-link">
+                    <i class="fas fa-folder"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="/tags" class="nav-link">
+                    <i class="fas fa-tags"></i>
+                    <span>Tags</span>
+                </a>
+                <a href="/trash" class="nav-link">
+                    <i class="fas fa-trash"></i>
+                    <span>Trash</span>
+                </a>
+            </div>
+            <div class="nav-section">
+                <h3>SETTINGS</h3>
+                <a href="/profile" class="nav-link">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="/team" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>Team</span>
+                </a>
+                <a href="/settings" class="nav-link">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="/admin/dashboard" class="nav-link hidden" id="adminNavLink">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Admin Panel</span>
+                </a>
+                <a href="/pricing" class="nav-link hidden" id="billingNavLink">
+                    <i class="fas fa-wallet"></i>
+                    <span>Pricing & Billing</span>
+                </a>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <span id="userInitials">JD</span>
+                </div>
+                <div class="user-details">
+                    <span id="userName">John Doe</span>
+                    <span id="userEmail">john@example.com</span>
+                </div>
+            </div>
+            <button id="logoutBtn" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search documents, workflows, tags...">
+            </div>
+            <div class="top-bar-actions">
+                <button class="btn-upload" id="dashboardUploadBtn" type="button" onclick="openDashboardUploadModal()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Upload</span>
+                </button>
+                <button class="btn-notifications" id="notificationsBtn" type="button" aria-label="Open notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count" id="notificationCount">0</span>
+                </button>
+                <button class="btn-help" id="helpBtn" type="button" aria-label="Open help">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+            </div>
+        </header>
+        <div class="notifications-panel hidden" id="notificationsPanel">
+            <div class="notifications-header">
+                <h3>Notifications</h3>
+                <button class="btn-icon" id="refreshNotificationsBtn" type="button" aria-label="Refresh notifications">
+                    <i class="fas fa-rotate-right"></i>
+                </button>
+            </div>
+            <div id="notificationsList"></div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h1 id="welcomeMessage">Good morning, John!</h1>
+                <p>Here's what's happening with your documents today.</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #e3f2fd;">
+                        <i class="fas fa-file-alt" style="color: #1976d2;"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalDocuments">0</h3>
+                        <p>Total Documents</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #e8f5e9;">
+                        <i class="fas fa-database" style="color: #388e3c;"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="storageUsed">0 MB</h3>
+                        <p>Storage Used</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #fff3e0;">
+                        <i class="fas fa-project-diagram" style="color: #f57c00;"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="activeWorkflows">0</h3>
+                        <p>Active Workflows</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #fce4ec;">
+                        <i class="fas fa-share-alt" style="color: #c2185b;"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="sharedDocuments">0</h3>
+                        <p>Shared Documents</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Documents -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h2>Recent Documents</h2>
+                    <a href="/documents" class="btn-view-all">View All</a>
+                </div>
+                <div class="documents-grid" id="recentDocuments">
+                    <!-- Documents will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Active Workflows -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h2>Active Workflows</h2>
+                    <a href="/workflows" class="btn-view-all">View All</a>
+                </div>
+                <div class="workflows-list" id="activeWorkflowsList">
+                    <!-- Workflows will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="dashboard-section">
+                <h2>Quick Actions</h2>
+                <div class="quick-actions">
+                    <button class="quick-action-btn" onclick="window.location.href='/documents?upload=true'">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Upload Files</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="window.location.href='/workflows?create=true'">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Create Workflow</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="window.location.href='/templates'">
+                        <i class="fas fa-layer-group"></i>
+                        <span>Use Template</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="window.location.href='/shared'">
+                        <i class="fas fa-share-alt"></i>
+                        <span>Share Document</span>
+                    </button>
+                    <button class="quick-action-btn hidden" id="adminQuickAction" onclick="window.location.href='/admin/dashboard'">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Open Admin Panel</span>
+                    </button>
+                    <button class="quick-action-btn hidden" id="billingQuickAction" onclick="window.location.href='/pricing'">
+                        <i class="fas fa-wallet"></i>
+                        <span>Manage Billing</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal hidden" id="helpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Help & Support</h3>
+                <button class="modal-close" id="helpModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Quick links to keep your work moving:</p>
+                <div class="quick-actions">
+                    <button class="quick-action-btn" onclick="window.location.href='/documents?upload=true'">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Upload Guide</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="window.location.href='/workflows'">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>Workflow Help</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="window.location.href='/team'">
+                        <i class="fas fa-users"></i>
+                        <span>Team Setup</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="window.location.href='/contact'">
+                        <i class="fas fa-envelope"></i>
+                        <span>Contact Support</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload Documents</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag and drop files here or click to browse</p>
+                    <input type="file" id="fileInput" multiple style="display: none;">
+                    <button class="btn btn-secondary" id="browseBtn">Browse Files</button>
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <!-- Progress bars will be added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/scripts/utils.js"></script>
+    <script src="/scripts/auth.js"></script>
+    <script src="/scripts/dashboard.js"></script>
+    <script>
+        function openDashboardUploadModal() {
+            const modal = document.getElementById('uploadModal');
+            if (window.Dashboard && typeof Dashboard.showUploadModal === 'function') {
+                Dashboard.showUploadModal();
+            } else if (modal) {
+                modal.style.display = 'flex';
+            }
+        }
+    </script>
+</body>
+</html>

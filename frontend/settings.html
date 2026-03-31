@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - DocHub</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <main class="container" style="padding:2rem 0;">
+    <h1 data-i18n="settings_title">Settings</h1>
+    <p data-i18n="settings_subtitle">Security, notifications, and app preferences.</p>
+
+    <div class="features-grid" style="max-width:980px;">
+      <section class="feature-card">
+        <h3 data-i18n="settings_security">Security</h3>
+        <form id="passwordForm">
+          <div class="form-group">
+            <label data-i18n="settings_current_password">Current Password</label>
+            <div class="password-input">
+              <input id="current_password" type="password" required>
+              <button type="button" class="password-toggle" aria-label="Toggle password visibility"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-i18n="settings_new_password">New Password</label>
+            <div class="password-input">
+              <input id="new_password" type="password" required>
+              <button type="button" class="password-toggle" aria-label="Toggle password visibility"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit" data-i18n="settings_change_password">Change Password</button>
+        </form>
+      </section>
+
+      <section class="feature-card">
+        <h3 data-i18n="settings_notification_preferences">Notification Preferences</h3>
+        <form id="prefsForm">
+          <label class="checkbox"><input type="checkbox" id="pref_email_updates"><span data-i18n="settings_email_updates">Email product updates</span></label>
+          <label class="checkbox"><input type="checkbox" id="pref_workflow_alerts"><span data-i18n="settings_workflow_alerts">Workflow alerts</span></label>
+          <label class="checkbox"><input type="checkbox" id="pref_share_alerts"><span data-i18n="settings_share_alerts">Share/access alerts</span></label>
+          <button class="btn btn-outline mt-2" type="submit" data-i18n="settings_save_preferences">Save Preferences</button>
+        </form>
+      </section>
+
+      <section class="feature-card">
+        <h3 data-i18n="settings_appearance">Appearance & Localization</h3>
+        <form id="appForm">
+          <div class="form-group"><label data-i18n="settings_language">Language</label><select id="app_lang"><option value="en" data-i18n="language_english">English</option><option value="fr" data-i18n="language_french">French</option><option value="es" data-i18n="language_spanish">Spanish</option></select></div>
+          <div class="form-group"><label data-i18n="settings_theme">Theme</label><select id="app_theme"><option value="light" data-i18n="settings_theme_light">Light</option><option value="dark" data-i18n="settings_theme_dark">Dark</option><option value="system" data-i18n="settings_theme_system">System</option></select></div>
+          <button class="btn btn-outline" type="submit" data-i18n="settings_save_app">Save App Settings</button>
+        </form>
+      </section>
+
+      <section class="feature-card">
+        <h3 data-i18n="settings_session">Session</h3>
+        <p data-i18n="settings_session_desc">Sign out from this session safely.</p>
+        <button id="logoutBtn" class="btn btn-secondary" type="button" data-i18n="settings_logout">Logout</button>
+      </section>
+    </div>
+
+    <div class="mt-2"><a href="/dashboard" class="btn btn-outline" data-i18n="settings_back_dashboard">Back to Dashboard</a></div>
+  </main>
+
+  <script src="/scripts/utils.js"></script>
+  <script src="/scripts/auth.js"></script>
+  <script>
+    const SETTINGS_KEY = 'dochub_settings';
+    const els = {
+      prefEmailUpdates: document.getElementById('pref_email_updates'),
+      prefWorkflowAlerts: document.getElementById('pref_workflow_alerts'),
+      prefShareAlerts: document.getElementById('pref_share_alerts'),
+      appLang: document.getElementById('app_lang'),
+      appTheme: document.getElementById('app_theme'),
+      prefsForm: document.getElementById('prefsForm'),
+      appForm: document.getElementById('appForm'),
+      passwordForm: document.getElementById('passwordForm'),
+      currentPassword: document.getElementById('current_password'),
+      newPassword: document.getElementById('new_password'),
+      logoutBtn: document.getElementById('logoutBtn')
+    };
+
+    function loadLocalPrefs() {
+      const prefs = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+      els.prefEmailUpdates.checked = !!prefs.pref_email_updates;
+      els.prefWorkflowAlerts.checked = !!prefs.pref_workflow_alerts;
+      els.prefShareAlerts.checked = !!prefs.pref_share_alerts;
+      els.appLang.value = prefs.app_lang || 'en';
+      els.appTheme.value = prefs.app_theme || 'light';
+      if (window.Utils && typeof Utils.applyTheme === 'function') {
+        Utils.applyTheme(els.appTheme.value);
+      }
+      if (window.Utils && typeof Utils.applyLanguage === 'function') {
+        Utils.applyLanguage(els.appLang.value);
+      }
+    }
+
+    els.prefsForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const prefs = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+      prefs.pref_email_updates = els.prefEmailUpdates.checked;
+      prefs.pref_workflow_alerts = els.prefWorkflowAlerts.checked;
+      prefs.pref_share_alerts = els.prefShareAlerts.checked;
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(prefs));
+      alert((window.Utils && Utils.getText) ? Utils.getText('settings_saved_prefs', 'Notification preferences saved.') : 'Notification preferences saved.');
+    });
+
+    els.appForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const prefs = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+      prefs.app_lang = els.appLang.value;
+      prefs.app_theme = els.appTheme.value;
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(prefs));
+      if (window.Utils && typeof Utils.setLanguage === 'function') {
+        Utils.setLanguage(els.appLang.value);
+      } else if (window.Utils && typeof Utils.applyLanguage === 'function') {
+        Utils.applyLanguage(els.appLang.value);
+      }
+      if (window.Utils && typeof Utils.applyTheme === 'function') {
+        Utils.applyTheme(els.appTheme.value);
+      }
+      alert((window.Utils && Utils.getText) ? Utils.getText('settings_saved_app', 'App settings saved.') : 'App settings saved.');
+    });
+
+    els.appLang.addEventListener('change', () => {
+      if (window.Utils && typeof Utils.setLanguage === 'function') {
+        Utils.setLanguage(els.appLang.value);
+      } else if (window.Utils && typeof Utils.applyLanguage === 'function') {
+        Utils.applyLanguage(els.appLang.value);
+      }
+    });
+
+    els.passwordForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/auth/change-password', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ current_password: els.currentPassword.value, new_password: els.newPassword.value })
+      });
+      const data = await res.json();
+      const okMsg = (window.Utils && Utils.getText) ? Utils.getText('settings_password_changed', 'Password changed successfully.') : 'Password changed successfully.';
+      alert(res.ok ? okMsg : (data.error || 'Password change failed'));
+      if (res.ok) els.passwordForm.reset();
+    });
+
+    els.logoutBtn.addEventListener('click', () => Auth.logout());
+    loadLocalPrefs();
+  </script>
+</body>
+</html>

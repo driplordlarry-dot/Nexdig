@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shared Link - DocHub</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+</head>
+<body>
+  <main class="container" style="padding:2rem 0;">
+    <h1>Shared Document</h1>
+    <div id="sharedView">Loading...</div>
+  </main>
+
+  <script src="/scripts/utils.js"></script>
+  <script>
+    const sharedView = document.getElementById('sharedView');
+
+    function filePreviewMarkup(doc) {
+      const type = (doc.file_type || '').toLowerCase();
+      const canInline = ['pdf', 'png', 'jpg', 'jpeg', 'gif', 'txt'].includes(type);
+      if (!canInline) {
+        return '<p>Preview is not available for this file type. Use Download.</p>';
+      }
+      if (type === 'pdf' || type === 'txt') {
+        return `<iframe src="${doc.preview_url}" style="width:100%; height:70vh; border:1px solid #d1d5db; border-radius:8px;"></iframe>`;
+      }
+      return `<img src="${doc.preview_url}" alt="Shared document preview" style="max-width:100%; border:1px solid #d1d5db; border-radius:8px;">`;
+    }
+
+    async function loadSharedDocument() {
+      const token = location.pathname.split('/').pop();
+      try {
+        const res = await fetch(`/api/documents/shared/${token}`);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          sharedView.innerHTML = `<p>${data.error || 'Invalid or expired link'}</p>`;
+          return;
+        }
+
+        const doc = data.document || {};
+        sharedView.innerHTML = `
+          <div class="feature-card">
+            <h3>${doc.title || 'Document'}</h3>
+            <p><strong>File:</strong> ${doc.original_filename || ''}</p>
+            <p><strong>Shared by:</strong> ${doc.shared_by || 'Unknown'}</p>
+            <p><strong>Permission:</strong> ${doc.permission || 'view'}</p>
+            <p><strong>Expires:</strong> ${doc.expires_at ? new Date(doc.expires_at).toLocaleString() : 'Never'}</p>
+            ${doc.description ? `<p><strong>Description:</strong> ${doc.description}</p>` : ''}
+            <div style="margin: 1rem 0;">
+              <a class="btn btn-primary" href="${doc.preview_url}" target="_blank" rel="noopener">Open</a>
+              <a class="btn btn-outline" href="${doc.download_url}">Download</a>
+            </div>
+            ${filePreviewMarkup(doc)}
+          </div>
+        `;
+      } catch (err) {
+        sharedView.innerHTML = '<p>Unable to load shared document.</p>';
+      }
+    }
+
+    loadSharedDocument();
+  </script>
+</body>
+</html>

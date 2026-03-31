@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Users - DocHub</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+  <link rel="stylesheet" href="/styles/admin.css">
+</head>
+<body>
+  <main class="container" style="padding:2rem 0;">
+    <div class="section-header">
+      <h1>User Management</h1>
+      <div>
+        <a class="btn btn-outline" href="/dashboard">App Dashboard</a>
+        <a class="btn btn-outline" href="/admin/dashboard">Dashboard</a>
+        <a class="btn btn-outline" href="/admin/documents">Documents</a>
+        <a class="btn btn-outline" href="/admin/logs">Logs</a>
+        <a class="btn btn-outline" href="/pricing" id="pricingLink">Pricing</a>
+        <button id="logoutBtn" class="btn btn-secondary" type="button">Logout</button>
+      </div>
+    </div>
+
+    <section class="admin-layout" style="margin-bottom:1rem;">
+      <div class="admin-toolbar">
+        <input id="search" placeholder="Search users by name/email/company" style="min-width:300px;">
+        <select id="statusFilter">
+          <option value="active" selected>Active Only</option>
+          <option value="inactive">Inactive Only</option>
+          <option value="all">All Users</option>
+        </select>
+        <button class="btn btn-outline" id="searchBtn" type="button" onclick="adminUsersSearch()">Search</button>
+        <button class="btn btn-primary" id="refreshBtn" type="button" onclick="adminUsersRefresh()">Refresh</button>
+      </div>
+      <form id="createForm" style="display:flex; gap:8px; flex-wrap:wrap;" onsubmit="return adminUsersCreate(event)">
+        <input id="name" placeholder="Name" required>
+        <input id="email" type="email" placeholder="Email" required>
+        <input id="company" placeholder="Company">
+        <select id="role"><option value="user">User</option><option value="org_admin">Admin</option></select>
+        <select id="plan"><option value="free">Free</option><option value="pro">Pro</option><option value="business">Business</option></select>
+        <input id="password" type="text" value="TempPass123" required>
+        <button class="btn btn-primary" type="submit">Create User</button>
+      </form>
+      <p id="usersStatus" style="margin-top:8px; color: var(--gray-600);">Ready</p>
+    </section>
+
+    <section class="admin-layout">
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Plan</th><th>Active</th><th>Last Login</th><th>Joined</th><th>Docs</th><th>Storage</th><th>Actions</th></tr></thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/scripts/auth.js"></script>
+  <script>
+    const els = {
+      search: document.getElementById('search'),
+      statusFilter: document.getElementById('statusFilter'),
+      searchBtn: document.getElementById('searchBtn'),
+      refreshBtn: document.getElementById('refreshBtn'),
+      createForm: document.getElementById('createForm'),
+      name: document.getElementById('name'),
+      email: document.getElementById('email'),
+      company: document.getElementById('company'),
+      role: document.getElementById('role'),
+      plan: document.getElementById('plan'),
+      password: document.getElementById('password'),
+      usersBody: document.getElementById('usersBody'),
+      usersStatus: document.getElementById('usersStatus'),
+      logoutBtn: document.getElementById('logoutBtn'),
+      pricingLink: document.getElementById('pricingLink')
+    };
+
+    async function apiJson(url, options = {}) {
+      const requestOptions = { cache: 'no-store', ...options };
+      const res = await Auth.protectedFetch(url, requestOptions);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    async function ensureAdmin() {
+      const user = await Auth.getCurrentUser();
+      if (!user || !['super_admin', 'admin', 'org_admin'].includes(user.role)) {
+        window.location.href = '/dashboard';
+        return false;
+      }
+      if (els.pricingLink && user.role === 'super_admin') {
+        els.pricingLink.style.display = 'none';
+      }
+      return true;
+    }
+
+    async function loadUsers(query = '') {
+      try {
+        els.usersStatus.textContent = 'Loading users...';
+        const url = query ? `/api/admin/users/search?q=${encodeURIComponent(query)}` : '/api/admin/users?per_page=100';
+        const data = await apiJson(url);
+        const filter = els.statusFilter.value;
+        const users = (data.users || []).filter(u => {
+          if (filter === 'active') return !!u.is_active;
+          if (filter === 'inactive') return !u.is_active;
+          return true;
+        });
+        els.usersBody.innerHTML = users.length ? users.map(u => `
+          <tr>
+            <td>${u.id}</td>
+            <td>${u.name || ''}</td>
+            <td>${u.email || ''}</td>
+            <td>${u.role || ''}</td>
+            <td>${u.plan || ''}</td>
+            <td>${u.is_active ? 'Yes' : 'No'}</td>
+            <td>${u.last_login ? new Date(u.last_login).toLocaleString() : 'Never'}</td>
+            <td>${u.created_at ? new Date(u.created_at).toLocaleDateString() : ''}</td>
+            <td>${u.document_count || 0}</td>
+            <td>${Math.round((u.storage_used || 0)/1024/1024)} MB</td>
+            <td>
+              <button class="btn btn-outline" onclick="toggleStatus(${u.id}, ${u.is_active ? 'false' : 'true'})">${u.is_active ? 'Deactivate' : 'Activate'}</button>
+              <button class="btn btn-outline" onclick="deleteUser(${u.id})">Delete</button>
+            </td>
+          </tr>
+        `).join('') : '<tr><td colspan="11">No users found</td></tr>';
+        els.usersStatus.textContent = `Loaded ${users.length} user(s) at ${new Date().toLocaleTimeString()}`;
+      } catch (err) {
+        els.usersBody.innerHTML = `<tr><td colspan="11">${err.message || 'Failed to load users'}</td></tr>`;
+        els.usersStatus.textContent = `Load failed: ${err.message || 'Unknown error'}`;
+      }
+    }
+
+    async function toggleStatus(id, active) {
+      try {
+        await apiJson(`/api/admin/users/${id}/status`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ is_active: active })
+        });
+        alert('Status updated');
+        loadUsers(els.search.value.trim());
+      } catch (err) {
+        alert(err.message || 'Failed to update status');
+      }
+    }
+
+    async function deleteUser(id) {
+      if (!confirm('Delete this user?')) return;
+      try {
+        await apiJson(`/api/admin/users/${id}`, { method: 'DELETE' });
+        alert('User deleted');
+        loadUsers(els.search.value.trim());
+      } catch (err) {
+        alert(err.message || 'Failed to delete user');
+      }
+    }
+
+    async function handleCreateUser(e) {
+      e.preventDefault();
+      const payload = {
+        name: els.name.value.trim(),
+        email: els.email.value.trim(),
+        company: els.company.value.trim(),
+        role: els.role.value,
+        plan: els.plan.value,
+        password: els.password.value.trim()
+      };
+      try {
+        await apiJson('/api/admin/users/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        alert(`User created. Temp password: ${payload.password}`);
+        els.createForm.reset();
+        els.password.value = 'TempPass123';
+        await loadUsers();
+      } catch (err) {
+        alert(err.message || 'Failed to create user');
+      }
+      return false;
+    }
+
+    els.createForm.addEventListener('submit', handleCreateUser);
+
+    els.searchBtn.addEventListener('click', () => loadUsers(els.search.value.trim()));
+    els.statusFilter.addEventListener('change', () => loadUsers(els.search.value.trim()));
+    els.refreshBtn.addEventListener('click', async () => {
+      els.search.value = '';
+      await loadUsers();
+    });
+    els.logoutBtn.addEventListener('click', () => Auth.logout());
+
+    ensureAdmin().then(ok => { if (ok) loadUsers(); });
+
+    window.toggleStatus = toggleStatus;
+    window.deleteUser = deleteUser;
+    window.adminUsersSearch = () => loadUsers(els.search.value.trim());
+    window.adminUsersRefresh = async () => {
+      els.search.value = '';
+      await loadUsers();
+      return false;
+    };
+    window.adminUsersCreate = handleCreateUser;
+  </script>
+    <script src="/scripts/utils.js"></script></body>
+</html>

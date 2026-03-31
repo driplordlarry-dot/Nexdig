@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Logs - DocHub</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+  <link rel="stylesheet" href="/styles/admin.css">
+</head>
+<body>
+  <main class="container" style="padding:2rem 0;">
+    <div class="section-header">
+      <h1>Activity Logs</h1>
+      <div>
+        <span id="lastRefreshed" style="margin-right:8px; color: var(--gray-600); font-size:0.9rem;">Last refreshed: -</span>
+        <a class="btn btn-outline" href="/dashboard">App Dashboard</a>
+        <a class="btn btn-outline" href="/admin/dashboard">Dashboard</a>
+        <a class="btn btn-outline" href="/admin/users">Users</a>
+        <a class="btn btn-outline" href="/admin/documents">Documents</a>
+        <a class="btn btn-outline" href="/pricing" id="pricingLink">Pricing</a>
+        <button id="logoutBtn" class="btn btn-secondary" type="button">Logout</button>
+      </div>
+    </div>
+
+    <section class="admin-layout" style="margin-bottom:1rem;">
+      <div class="admin-toolbar">
+        <input id="search" placeholder="Filter by action/details/user" style="min-width:300px;">
+        <button class="btn btn-primary" id="refreshBtn" type="button" onclick="adminLogsRefresh()">Refresh</button>
+      </div>
+    </section>
+
+    <section class="admin-layout">
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Resource</th><th>Details</th><th>IP</th></tr></thead>
+          <tbody id="logsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/scripts/auth.js"></script>
+  <script>
+    let logsData = [];
+    const els = {
+      search: document.getElementById('search'),
+      refreshBtn: document.getElementById('refreshBtn'),
+      logoutBtn: document.getElementById('logoutBtn'),
+      logsBody: document.getElementById('logsBody'),
+      lastRefreshed: document.getElementById('lastRefreshed'),
+      pricingLink: document.getElementById('pricingLink')
+    };
+
+    async function apiJson(url, options = {}) {
+      const res = await Auth.protectedFetch(url, {
+        cache: 'no-store',
+        ...options
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    async function ensureAdmin() {
+      const user = await Auth.getCurrentUser();
+      if (!user || !['super_admin','admin','org_admin'].includes(user.role)) {
+        window.location.href = '/dashboard';
+        return false;
+      }
+      if (els.pricingLink && user.role === 'super_admin') {
+        els.pricingLink.style.display = 'none';
+      }
+      return true;
+    }
+
+    function renderLogs() {
+      const q = els.search.value.trim().toLowerCase();
+      const rows = logsData.filter(l => {
+        if (!q) return true;
+        return [l.user_name, l.user_email, l.action, l.resource_type, l.details].join(' ').toLowerCase().includes(q);
+      });
+
+      const emptyText = (window.Utils && Utils.translatePhrase)
+        ? Utils.translatePhrase('No logs found', Utils.getLanguage ? Utils.getLanguage() : 'en')
+        : 'No logs found';
+      els.logsBody.innerHTML = rows.length ? rows.map(l => `
+        <tr>
+          <td>${new Date(l.created_at).toLocaleString()}</td>
+          <td>${l.user_name || ''}<br><small>${l.user_email || ''}</small></td>
+          <td>${l.action || ''}</td>
+          <td>${l.resource_type || ''} #${l.resource_id || ''}</td>
+          <td>${l.details || ''}</td>
+          <td>${l.ip_address || ''}</td>
+        </tr>
+      `).join('') : `<tr><td colspan="6">${emptyText}</td></tr>`;
+    }
+
+    async function loadLogs() {
+      els.refreshBtn.disabled = true;
+      els.refreshBtn.textContent = (window.Utils && Utils.translatePhrase)
+        ? Utils.translatePhrase('Refreshing...', Utils.getLanguage ? Utils.getLanguage() : 'en')
+        : 'Refreshing...';
+      try {
+        const ts = Date.now();
+        const data = await apiJson(`/api/admin/activity?per_page=200&_ts=${ts}`);
+        logsData = data.activity || [];
+        renderLogs();
+        const label = (window.Utils && Utils.translatePhrase)
+          ? Utils.translatePhrase('Last refreshed', Utils.getLanguage ? Utils.getLanguage() : 'en')
+          : 'Last refreshed';
+        els.lastRefreshed.textContent = `${label}: ${new Date().toLocaleTimeString()}`;
+      } catch (err) {
+        logsData = [];
+        els.logsBody.innerHTML = `<tr><td colspan="6">${err.message || 'Failed to load logs'}</td></tr>`;
+      } finally {
+        els.refreshBtn.disabled = false;
+        els.refreshBtn.textContent = (window.Utils && Utils.translatePhrase)
+          ? Utils.translatePhrase('Refresh', Utils.getLanguage ? Utils.getLanguage() : 'en')
+          : 'Refresh';
+      }
+    }
+
+    window.adminLogsRefresh = loadLogs;
+    els.refreshBtn.addEventListener('click', loadLogs);
+    els.search.addEventListener('input', renderLogs);
+    els.logoutBtn.addEventListener('click', () => Auth.logout());
+
+    ensureAdmin().then(ok => { if (ok) loadLogs(); });
+  </script>
+  <script src="/scripts/utils.js"></script>
+</body>
+</html>

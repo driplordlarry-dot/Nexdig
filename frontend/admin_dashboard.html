@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - DocHub</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+  <link rel="stylesheet" href="/styles/admin.css">
+</head>
+<body>
+  <main class="container" style="padding:2rem 0;">
+    <div class="section-header"><h1>Admin Dashboard</h1><div><span id="lastRefreshed" style="margin-right:8px; color: var(--gray-600); font-size:0.9rem;">Last refreshed: -</span><a class="btn btn-outline" href="/dashboard">App Dashboard</a> <a class="btn btn-outline" href="/admin/users">Users</a> <a class="btn btn-outline" href="/admin/documents">Documents</a> <a class="btn btn-outline" href="/admin/logs">Logs</a> <a class="btn btn-outline" href="/pricing" id="pricingLink">Pricing</a> <button id="refreshDashboardBtn" class="btn btn-primary" type="button">Refresh</button> <button id="logoutBtn" class="btn btn-secondary" type="button">Logout</button></div></div>
+    <div class="admin-stats">
+      <div class="admin-card"><h3 id="totalUsers">0</h3><p>Total Users</p></div>
+      <div class="admin-card"><h3 id="totalDocuments">0</h3><p>Total Documents</p></div>
+      <div class="admin-card"><h3 id="activeUsers">0</h3><p>Active Users (24h)</p></div>
+      <div class="admin-card"><h3 id="totalStorage">0 GB</h3><p>Total Storage</p></div>
+    </div>
+
+    <section class="admin-layout mt-2">
+      <h2>Recent Activity</h2>
+      <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Details</th></tr></thead><tbody id="activityBody"></tbody></table></div>
+    </section>
+
+    <section class="admin-layout mt-2">
+      <h2>Contact Messages</h2>
+      <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Time</th><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Status</th><th>Action</th></tr></thead><tbody id="messagesBody"></tbody></table></div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="replyModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="replyModalTitle">Reply to Message</h3>
+        <button class="modal-close" id="replyModalClose" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="replyMessageText">Your Reply</label>
+          <textarea id="replyMessageText" rows="7" placeholder="Type your response..."></textarea>
+        </div>
+        <div class="hero-buttons">
+          <button id="sendReplyBtn" class="btn btn-primary" type="button">Send Reply</button>
+          <button id="cancelReplyBtn" class="btn btn-outline" type="button">Cancel</button>
+        </div>
+        <div id="replyFeedback" class="form-message"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/scripts/auth.js"></script>
+  <script>
+    const els = {
+      totalUsers: document.getElementById('totalUsers'),
+      totalDocuments: document.getElementById('totalDocuments'),
+      activeUsers: document.getElementById('activeUsers'),
+      totalStorage: document.getElementById('totalStorage'),
+      activityBody: document.getElementById('activityBody'),
+      messagesBody: document.getElementById('messagesBody'),
+      lastRefreshed: document.getElementById('lastRefreshed'),
+      refreshDashboardBtn: document.getElementById('refreshDashboardBtn'),
+      logoutBtn: document.getElementById('logoutBtn'),
+      pricingLink: document.getElementById('pricingLink'),
+      replyModal: document.getElementById('replyModal'),
+      replyModalTitle: document.getElementById('replyModalTitle'),
+      replyMessageText: document.getElementById('replyMessageText'),
+      replyFeedback: document.getElementById('replyFeedback'),
+      sendReplyBtn: document.getElementById('sendReplyBtn'),
+      cancelReplyBtn: document.getElementById('cancelReplyBtn'),
+      replyModalClose: document.getElementById('replyModalClose')
+    };
+    let activeReplyMessage = null;
+
+    async function apiJson(url, options = {}) {
+      const requestOptions = { cache: 'no-store', ...options };
+      const res = await Auth.protectedFetch(url, requestOptions);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    function esc(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function ensureAdmin() {
+      const user = await Auth.getCurrentUser();
+      if (!user || !['super_admin','admin','org_admin'].includes(user.role)) {
+        window.location.href = '/dashboard';
+        return false;
+      }
+      if (els.pricingLink && user.role === 'super_admin') {
+        els.pricingLink.style.display = 'none';
+      }
+      return true;
+    }
+
+    async function loadDashboard() {
+      els.refreshDashboardBtn.disabled = true;
+      els.refreshDashboardBtn.textContent = 'Refreshing...';
+      try {
+        try {
+          const stats = await apiJson('/api/admin/stats');
+          els.totalUsers.textContent = stats.total_users || 0;
+          els.totalDocuments.textContent = stats.total_documents || 0;
+          els.activeUsers.textContent = stats.active_users || 0;
+          els.totalStorage.textContent = (stats.total_storage_gb || 0) + ' GB';
+        } catch (err) {
+          els.totalUsers.textContent = '0';
+          els.totalDocuments.textContent = '0';
+          els.activeUsers.textContent = '0';
+          els.totalStorage.textContent = '0 GB';
+        }
+
+        try {
+          const act = await apiJson('/api/admin/activity?per_page=20');
+          const rows = act.activity || [];
+          els.activityBody.innerHTML = rows.length ? rows.map(a => `<tr><td>${new Date(a.created_at).toLocaleString()}</td><td>${a.user_name || ''} (${a.user_email || ''})</td><td>${a.action || ''}</td><td>${a.details || ''}</td></tr>`).join('') : '<tr><td colspan="4">No activity</td></tr>';
+        } catch (err) {
+          els.activityBody.innerHTML = `<tr><td colspan="4">${err.message || 'Failed to load admin activity'}</td></tr>`;
+        }
+
+        try {
+          const inbox = await apiJson('/api/admin/contact-messages?per_page=20');
+          const rows = inbox.messages || [];
+          els.messagesBody.innerHTML = rows.length ? rows.map(m => `<tr><td>${new Date(m.created_at).toLocaleString()}</td><td>${esc(m.name)}</td><td>${esc(m.email)}</td><td>${esc(m.subject)}</td><td>${esc(m.message)}</td><td>${m.is_replied ? 'Replied' : 'Pending'}</td><td><button class="btn btn-outline btn-small reply-btn" data-id="${m.id}" data-name="${esc(m.name)}" data-email="${esc(m.email)}" data-subject="${esc(m.subject)}">${m.is_replied ? 'Reply Again' : 'Reply'}</button> <button class="btn btn-outline btn-small delete-msg-btn" data-id="${m.id}" data-email="${esc(m.email)}">Delete</button></td></tr>`).join('') : '<tr><td colspan="7">No contact messages</td></tr>';
+          bindReplyButtons();
+          bindDeleteButtons();
+        } catch (err) {
+          els.messagesBody.innerHTML = `<tr><td colspan="7">${err.message || 'Failed to load contact messages'}</td></tr>`;
+        }
+
+        els.lastRefreshed.textContent = `Last refreshed: ${new Date().toLocaleTimeString()}`;
+      } finally {
+        els.refreshDashboardBtn.disabled = false;
+        els.refreshDashboardBtn.textContent = 'Refresh';
+      }
+    }
+
+    els.refreshDashboardBtn.onclick = loadDashboard;
+    els.logoutBtn.addEventListener('click', () => Auth.logout());
+
+    function bindReplyButtons() {
+      document.querySelectorAll('.reply-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeReplyMessage = {
+            id: Number(btn.dataset.id),
+            name: btn.dataset.name || '',
+            email: btn.dataset.email || '',
+            subject: btn.dataset.subject || ''
+          };
+          els.replyModalTitle.textContent = `Reply to ${activeReplyMessage.name} (${activeReplyMessage.email})`;
+          els.replyMessageText.value = '';
+          els.replyFeedback.textContent = '';
+          els.replyFeedback.className = 'form-message';
+          els.replyModal.classList.remove('hidden');
+          els.replyModal.style.display = 'flex';
+        });
+      });
+    }
+
+    function bindDeleteButtons() {
+      document.querySelectorAll('.delete-msg-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = Number(btn.dataset.id);
+          const email = btn.dataset.email || 'this sender';
+          if (!confirm(`Delete contact message from ${email}?`)) return;
+          btn.disabled = true;
+          try {
+            const result = await apiJson(`/api/admin/contact-messages/${id}`, { method: 'DELETE' });
+            alert(result.message || 'Message deleted');
+            loadDashboard();
+          } catch (err) {
+            alert(err.message || 'Failed to delete message');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+    }
+
+    function closeReplyModal() {
+      els.replyModal.classList.add('hidden');
+      els.replyModal.style.display = 'none';
+      activeReplyMessage = null;
+    }
+
+    async function sendReply() {
+      if (!activeReplyMessage) return;
+      const reply = (els.replyMessageText.value || '').trim();
+      if (!reply) {
+        els.replyFeedback.textContent = 'Reply message is required.';
+        els.replyFeedback.className = 'form-message error';
+        return;
+      }
+      els.sendReplyBtn.disabled = true;
+      els.sendReplyBtn.textContent = 'Sending...';
+      try {
+        const result = await apiJson(`/api/admin/contact-messages/${activeReplyMessage.id}/reply`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reply_message: reply })
+        });
+        closeReplyModal();
+        alert(result.message || 'Reply saved');
+        loadDashboard();
+      } catch (err) {
+        els.replyFeedback.textContent = err.message || 'Failed to send reply';
+        els.replyFeedback.className = 'form-message error';
+      } finally {
+        els.sendReplyBtn.disabled = false;
+        els.sendReplyBtn.textContent = 'Send Reply';
+      }
+    }
+
+    els.sendReplyBtn.addEventListener('click', sendReply);
+    els.cancelReplyBtn.addEventListener('click', closeReplyModal);
+    els.replyModalClose.addEventListener('click', closeReplyModal);
+    window.addEventListener('click', (e) => {
+      if (e.target === els.replyModal) {
+        closeReplyModal();
+      }
+    });
+
+    ensureAdmin().then(ok => { if (ok) loadDashboard(); });
+    setInterval(loadDashboard, 15000);
+  </script>
+    <script src="/scripts/utils.js"></script></body>
+</html>

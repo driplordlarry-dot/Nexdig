@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - DocHub</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+</head>
+<body>
+  <main class="container" style="padding:2rem 0;">
+    <h1>Profile</h1>
+    <p>Manage your account details and organization profile.</p>
+
+    <div class="features-grid">
+      <section class="feature-card" style="max-width:760px;">
+        <h3>Account Information</h3>
+        <form id="profileForm">
+          <div class="form-group"><label for="name">Full Name</label><input id="name" required></div>
+          <div class="form-group"><label for="email">Email</label><input id="email" readonly></div>
+          <div class="form-group"><label for="company">Company</label><input id="company"></div>
+          <div class="form-group">
+            <label for="organization_type">Organization Type</label>
+            <select id="organization_type">
+              <option value="general">General</option>
+              <option value="school">School</option>
+              <option value="clinic">Clinic</option>
+              <option value="ngo">NGO</option>
+              <option value="legal">Legal</option>
+              <option value="real_estate">Real Estate</option>
+              <option value="sme">SME</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit">Save Profile</button>
+        </form>
+      </section>
+
+      <section class="feature-card" style="max-width:760px;">
+        <h3>Plan</h3>
+        <p>Choose a plan. Billing integration can be connected next.</p>
+        <form id="planForm" style="display:flex; gap:8px; flex-wrap: wrap;">
+          <select id="plan" style="min-width:200px;">
+            <option value="free">Free</option>
+            <option value="pro">Pro</option>
+            <option value="business">Business</option>
+          </select>
+          <button class="btn btn-outline" type="submit">Update Plan</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="mt-2"><a href="/dashboard" class="btn btn-outline">Back to Dashboard</a></div>
+  </main>
+
+  <script src="/scripts/utils.js"></script>
+  <script src="/scripts/auth.js"></script>
+  <script>
+    async function loadProfile() {
+      const res = await fetch('/api/auth/profile', { credentials: 'include' });
+      if (!res.ok) return;
+      const u = await res.json();
+      name.value = u.name || '';
+      email.value = u.email || '';
+      company.value = u.company || '';
+      organization_type.value = u.organization_type || 'general';
+      plan.value = u.plan || 'free';
+    }
+
+    profileForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/auth/profile', {
+        method: 'PUT',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.value,
+          company: company.value,
+          organization_type: organization_type.value
+        })
+      });
+      const data = await res.json();
+      alert(res.ok ? 'Profile updated successfully.' : (data.error || 'Failed to update profile'));
+    });
+
+    planForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/auth/select-plan', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ plan: plan.value })
+      });
+      const data = await res.json();
+      alert(res.ok ? `Plan updated to ${data.plan}.` : (data.error || 'Failed to update plan'));
+    });
+
+    loadProfile();
+  </script>
+</body>
+</html>

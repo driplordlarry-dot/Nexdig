@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance - DocHub</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .compliance-page { min-height: 100vh; background: linear-gradient(180deg, #f9fbfd 0%, #ffffff 28%); }
+        .topbar { border-bottom: 1px solid #e6ebf1; background: #fff; }
+        .topbar .inner { max-width: 1100px; margin: 0 auto; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .topbar .logo { color: #122f45; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: .5rem; }
+        .hero { max-width: 1100px; margin: 0 auto; padding: 2.4rem 1rem 1rem; }
+        .hero h1 { margin: 0 0 .5rem; font-size: 2.15rem; color: #102f45; }
+        .hero p { margin: 0; color: #3f546b; max-width: 760px; }
+        .matrix { max-width: 1100px; margin: 0 auto; padding: 0 1rem 2.6rem; display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+        .block { background: #fff; border: 1px solid #e2e9ef; border-radius: 14px; padding: 1rem; }
+        .block h2 { margin: 0 0 .6rem; color: #123851; font-size: 1.2rem; }
+        .block p, .block li { color: #30485f; line-height: 1.6; }
+        .wide { grid-column: 1 / -1; }
+        .table { width: 100%; border-collapse: collapse; }
+        .table th, .table td { border: 1px solid #e2e9ef; padding: .65rem; text-align: left; font-size: .95rem; }
+        .table th { background: #f5f8fb; color: #1a415d; }
+        @media (max-width: 900px) { .matrix { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="compliance-page">
+    <header class="topbar">
+        <div class="inner">
+            <a href="/" class="logo"><i class="fas fa-folder-open"></i> <span>DocHub</span></a>
+            <a href="/" class="btn btn-outline">Back to Home</a>
+        </div>
+    </header>
+    <section class="hero">
+        <h1>Compliance & Trust</h1>
+        <p>DocHub helps teams meet operational and regulatory obligations with auditable controls, policy support, and transparent data practices.</p>
+    </section>
+    <section class="matrix">
+        <article class="block">
+            <h2><i class="fas fa-clipboard-check"></i> Governance Controls</h2>
+            <ul>
+                <li>Role-based access to sensitive records.</li>
+                <li>Activity logs for key document and account events.</li>
+                <li>Retention-aware workflows and change history visibility.</li>
+            </ul>
+        </article>
+        <article class="block">
+            <h2><i class="fas fa-file-alt"></i> Documentation</h2>
+            <p>We maintain internal procedures for change management, incident response, access review, and security operations to support control consistency.</p>
+        </article>
+        <article class="block wide">
+            <h2><i class="fas fa-scale-balanced"></i> Framework Alignment (Program-Level)</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Area</th>
+                        <th>Control Focus</th>
+                        <th>Outcome</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Access Management</td>
+                        <td>Authentication, authorization, least privilege</td>
+                        <td>Reduced unauthorized access risk</td>
+                    </tr>
+                    <tr>
+                        <td>Data Protection</td>
+                        <td>Transport protection, storage safeguards</td>
+                        <td>Improved confidentiality</td>
+                    </tr>
+                    <tr>
+                        <td>Auditability</td>
+                        <td>Action logs and traceable events</td>
+                        <td>Faster investigations</td>
+                    </tr>
+                    <tr>
+                        <td>Operational Resilience</td>
+                        <td>Monitoring and incident response</td>
+                        <td>Improved continuity</td>
+                    </tr>
+                </tbody>
+            </table>
+        </article>
+        <article class="block">
+            <h2><i class="fas fa-globe"></i> Data Handling</h2>
+            <p>Data processing follows privacy and security principles defined in our <a href="/privacy">Privacy Policy</a> and <a href="/security">Security</a> commitments.</p>
+        </article>
+        <article class="block">
+            <h2><i class="fas fa-handshake"></i> Customer Responsibilities</h2>
+            <ul>
+                <li>Configure user permissions and access reviews.</li>
+                <li>Maintain secure endpoint and identity practices.</li>
+                <li>Apply policy requirements relevant to your sector.</li>
+            </ul>
+        </article>
+        <article class="block wide">
+            <h2><i class="fas fa-headset"></i> Compliance Requests</h2>
+            <p>For compliance questionnaires, legal requests, or trust documentation inquiries, submit a request via our <a href="/contact">contact page</a>.</p>
+        </article>
+    </section>
+    <script src="/scripts/utils.js"></script></body>
+</html>

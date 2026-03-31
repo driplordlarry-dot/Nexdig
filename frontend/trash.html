@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trash - DocHub</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+</head>
+<body>
+  <main class="container" style="padding:2rem 0;">
+    <div class="section-header">
+      <h1>Trash</h1>
+      <div>
+        <a class="btn btn-outline" href="/documents">Back to Documents</a>
+      </div>
+    </div>
+
+    <section class="admin-layout" style="margin-bottom:1rem;">
+      <div class="admin-toolbar">
+        <input id="search" placeholder="Search deleted documents" style="min-width:300px;">
+        <button id="refreshBtn" class="btn btn-primary" type="button">Refresh</button>
+      </div>
+    </section>
+
+    <section class="admin-layout">
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Type</th>
+              <th>Size</th>
+              <th>Deleted</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="trashBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/scripts/auth.js"></script>
+  <script src="/scripts/utils.js"></script>
+  <script>
+    const els = {
+      search: document.getElementById('search'),
+      refreshBtn: document.getElementById('refreshBtn'),
+      trashBody: document.getElementById('trashBody')
+    };
+
+    function formatSize(bytes) {
+      if (window.Utils && typeof Utils.formatFileSize === 'function') {
+        return Utils.formatFileSize(bytes || 0);
+      }
+      return `${bytes || 0} B`;
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? '-' : d.toLocaleString();
+    }
+
+    async function apiJson(url, options = {}) {
+      const res = await Auth.protectedFetch(url, {
+        cache: 'no-store',
+        ...options
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    async function loadTrash() {
+      const q = encodeURIComponent(els.search.value.trim());
+      els.refreshBtn.disabled = true;
+      els.refreshBtn.textContent = 'Refreshing...';
+      try {
+        const data = await apiJson(`/api/documents/trash?per_page=200&search=${q}&_ts=${Date.now()}`);
+        const rows = data.documents || [];
+        els.trashBody.innerHTML = rows.length ? rows.map((d) => `
+          <tr>
+            <td>${d.title || d.original_filename || ''}</td>
+            <td>${(d.file_type || '').toUpperCase()}</td>
+            <td>${formatSize(d.file_size)}</td>
+            <td>${formatDate(d.updated_at)}</td>
+            <td>
+              <button class="btn btn-outline" onclick="restoreDoc(${d.id})">Restore</button>
+              <button class="btn btn-secondary" onclick="purgeDoc(${d.id})">Delete Permanently</button>
+            </td>
+          </tr>
+        `).join('') : '<tr><td colspan="5">Trash is empty</td></tr>';
+      } catch (err) {
+        els.trashBody.innerHTML = `<tr><td colspan="5">${err.message || 'Failed to load trash'}</td></tr>`;
+      } finally {
+        els.refreshBtn.disabled = false;
+        els.refreshBtn.textContent = 'Refresh';
+      }
+    }
+
+    async function restoreDoc(id) {
+      try {
+        await apiJson(`/api/documents/${id}/restore`, { method: 'POST' });
+        await loadTrash();
+      } catch (err) {
+        alert(err.message || 'Failed to restore document');
+      }
+    }
+
+    async function purgeDoc(id) {
+      if (!confirm('Permanently delete this document? This cannot be undone.')) return;
+      try {
+        await apiJson(`/api/documents/${id}/permanent`, { method: 'DELETE' });
+        await loadTrash();
+      } catch (err) {
+        alert(err.message || 'Failed to permanently delete document');
+      }
+    }
+
+    window.restoreDoc = restoreDoc;
+    window.purgeDoc = purgeDoc;
+    els.search.addEventListener('input', () => {
+      clearTimeout(window.__trashSearchTimer);
+      window.__trashSearchTimer = setTimeout(loadTrash, 300);
+    });
+    els.refreshBtn.addEventListener('click', loadTrash);
+
+    document.addEventListener('DOMContentLoaded', loadTrash);
+  </script>
+</body>
+</html>

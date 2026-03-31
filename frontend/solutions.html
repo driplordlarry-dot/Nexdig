@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions - DocHub</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-folder-open"></i>
+                <span>DocHub</span>
+            </a>
+            <div class="nav-menu">
+                <a href="/">Home</a>
+                <a href="/features">Features</a>
+                <a href="/solutions" class="active">Solutions</a>
+                <a href="/pricing">Pricing</a>
+                <a href="/contact">Contact</a>
+                <a href="/demo">Demo</a>
+                <div class="nav-auth">
+                    <a href="/login" class="btn btn-outline">Login</a>
+                    <a href="/register" class="btn btn-primary">Get Started</a>
+                </div>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Solutions Hero -->
+    <section class="solutions-hero">
+        <div class="container">
+            <h1>Solutions for Every Business Need</h1>
+            <p>Discover how DocHub solves specific document challenges for different industries and departments</p>
+        </div>
+    </section>
+
+    <!-- Solutions Tabs -->
+    <section class="solutions-tabs-section">
+        <div class="container">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="invoicing">Invoice Processing</button>
+                <button class="tab-btn" data-tab="contracts">Contract Management</button>
+                <button class="tab-btn" data-tab="hr">HR Onboarding</button>
+                <button class="tab-btn" data-tab="compliance">Compliance</button>
+                <button class="tab-btn" data-tab="sales">Sales Proposals</button>
+            </div>
+
+            <div class="tab-content active" id="invoicing">
+                <div class="solution-content">
+                    <div class="solution-details">
+                        <h2>Streamline Invoice Processing</h2>
+                        <p class="solution-description">Automate invoice handling from upload to approval and payment processing.</p>
+                        <div class="solution-features">
+                            <div class="feature"><i class="fas fa-robot"></i><h4>Automated Extraction</h4><p>Capture invoice data quickly with OCR-assisted flows.</p></div>
+                            <div class="feature"><i class="fas fa-check-circle"></i><h4>Approval Routing</h4><p>Route documents through manager and finance reviewers.</p></div>
+                            <div class="feature"><i class="fas fa-chart-line"></i><h4>Status Visibility</h4><p>Track every stage with clear workflow status.</p></div>
+                        </div>
+                        <a href="/workflows?create=true&template=invoice_approval" class="btn btn-primary solution-template-btn" data-template="invoice_approval">Use Invoice Template</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="contracts">
+                <div class="solution-content">
+                    <div class="solution-details">
+                        <h2>Contract Management</h2>
+                        <p class="solution-description">Manage contract drafting, legal review, sign-off, and delivery in one sequence.</p>
+                        <div class="solution-features">
+                            <div class="feature"><i class="fas fa-file-signature"></i><h4>Legal Reviews</h4><p>Move contracts through legal checkpoints.</p></div>
+                            <div class="feature"><i class="fas fa-user-check"></i><h4>Approvals</h4><p>Collect management approvals before signing.</p></div>
+                            <div class="feature"><i class="fas fa-bell"></i><h4>Renewal Reminders</h4><p>Reduce missed deadlines and renewals.</p></div>
+                        </div>
+                        <a href="/workflows?create=true&template=contract_review" class="btn btn-primary solution-template-btn" data-template="contract_review">Use Contract Template</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="hr">
+                <div class="solution-content">
+                    <div class="solution-details">
+                        <h2>HR Onboarding</h2>
+                        <p class="solution-description">Standardize new-hire documentation and handoffs across HR, manager, and IT.</p>
+                        <div class="solution-features">
+                            <div class="feature"><i class="fas fa-id-card"></i><h4>Document Collection</h4><p>Track required forms and submissions.</p></div>
+                            <div class="feature"><i class="fas fa-users"></i><h4>Team Handoffs</h4><p>Coordinate HR, manager, and IT actions.</p></div>
+                            <div class="feature"><i class="fas fa-check-double"></i><h4>Completion Tracking</h4><p>Ensure onboarding is complete before day one.</p></div>
+                        </div>
+                        <a href="/workflows?create=true&template=employee_onboarding" class="btn btn-primary solution-template-btn" data-template="employee_onboarding">Use HR Onboarding Template</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="compliance">
+                <div class="solution-content">
+                    <div class="solution-details">
+                        <h2>Compliance</h2>
+                        <p class="solution-description">Run evidence-ready compliance checks with auditable approvals and records.</p>
+                        <div class="solution-features">
+                            <div class="feature"><i class="fas fa-shield-alt"></i><h4>Policy Reviews</h4><p>Assign recurring compliance checks.</p></div>
+                            <div class="feature"><i class="fas fa-history"></i><h4>Audit Trails</h4><p>Track who reviewed and approved each step.</p></div>
+                            <div class="feature"><i class="fas fa-folder-open"></i><h4>Evidence Management</h4><p>Keep artifacts organized and searchable.</p></div>
+                        </div>
+                        <a href="/workflows?create=true&template=compliance_audit" class="btn btn-primary solution-template-btn" data-template="compliance_audit">Use Compliance Template</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="sales">
+                <div class="solution-content">
+                    <div class="solution-details">
+                        <h2>Sales Proposals</h2>
+                        <p class="solution-description">Accelerate proposal cycles with internal review and approval before sending to clients.</p>
+                        <div class="solution-features">
+                            <div class="feature"><i class="fas fa-bullseye"></i><h4>Deal Readiness</h4><p>Validate proposals before external sharing.</p></div>
+                            <div class="feature"><i class="fas fa-file-alt"></i><h4>Version Control</h4><p>Keep proposal revisions tracked and approved.</p></div>
+                            <div class="feature"><i class="fas fa-rocket"></i><h4>Faster Close</h4><p>Reduce delays in proposal turnaround.</p></div>
+                        </div>
+                        <a href="/workflows?create=true&template=sales_proposal_approval" class="btn btn-primary solution-template-btn" data-template="sales_proposal_approval">Use Sales Template</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Solutions -->
+    <section class="industry-solutions">
+        <div class="container">
+            <h2>Industry-Specific Solutions</h2>
+            <div class="industry-grid">
+                <div class="industry-card">
+                    <div class="industry-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Healthcare</h3>
+                    <p>HIPAA-compliant document management for patient records, insurance forms, and compliance documentation.</p>
+                    <ul>
+                        <li>Patient record management</li>
+                        <li>Insurance claim processing</li>
+                        <li>Compliance automation</li>
+                    </ul>
+                </div>
+                
+                <div class="industry-card">
+                    <div class="industry-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <h3>Legal</h3>
+                    <p>Secure document management for case files, contracts, and client communications with full audit trails.</p>
+                    <ul>
+                        <li>Case file organization</li>
+                        <li>Contract lifecycle management</li>
+                        <li>Client portal integration</li>
+                    </ul>
+                </div>
+                
+                <div class="industry-card">
+                    <div class="industry-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Real Estate</h3>
+                    <p>Streamline property documentation, lease agreements, and client communications in one secure platform.</p>
+                    <ul>
+                        <li>Property document management</li>
+                        <li>Digital lease signing</li>
+                        <li>Client collaboration portals</li>
+                    </ul>
+                </div>
+                
+                <div class="industry-card">
+                    <div class="industry-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Education</h3>
+                    <p>Manage student records, administrative documents, and research materials with secure access controls.</p>
+                    <ul>
+                        <li>Student record management</li>
+                        <li>Administrative workflow automation</li>
+                        <li>Research document collaboration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"DocHub cut our invoice processing time from 5 days to just 24 hours. The ROI was immediate!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" aria-hidden="true">SJ</div>
+                        <div>
+                            <h4>Sarah Johnson</h4>
+                            <p>CFO, TechStart Inc.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"As a legal firm, security is paramount. DocHub gives us enterprise-grade security at a fraction of the cost."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" aria-hidden="true">MC</div>
+                        <div>
+                            <h4>Michael Chen</h4>
+                            <p>Managing Partner, Chen & Associates</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"The contract management features saved us thousands in legal fees and reduced errors by 90%."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" aria-hidden="true">ER</div>
+                        <div>
+                            <h4>Emily Rodriguez</h4>
+                            <p>Operations Director, RetailChain Corp</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Solve Your Document Challenges?</h2>
+            <p>Start your free trial or schedule a personalized demo.</p>
+            <div class="cta-buttons">
+                <a href="/register" class="btn btn-primary btn-large">Start Free Trial</a>
+                <a href="/contact" class="btn btn-secondary btn-large">Schedule a Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <!-- Same footer as index.html -->
+    </footer>
+
+    <script src="/scripts/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab functionality
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    
+                    // Update active tab
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show selected content
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === tabId) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            document.querySelectorAll('.solution-template-btn').forEach(btn => {
+                btn.addEventListener('click', async function(e) {
+                    const user = window.Auth && Auth.getCurrentUser ? await Auth.getCurrentUser() : null;
+                    if (!user) {
+                        e.preventDefault();
+                        window.location.href = '/login';
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="/scripts/utils.js"></script></body>
+</html>

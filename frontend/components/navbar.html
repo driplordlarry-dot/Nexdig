@@ -1,0 +1,910 @@
+<!-- Navigation Bar Component -->
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" 
+                   placeholder="Search documents, tags, or content..." 
+                   id="globalSearch"
+                   onkeyup="handleGlobalSearch(event)">
+            <button class="search-clear" onclick="clearSearch()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+    
+    <div class="topbar-right">
+        <div class="topbar-actions">
+            <button class="topbar-action" onclick="showUploadModal()" title="Upload">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span class="action-label">Upload</span>
+            </button>
+            
+            <button class="topbar-action" onclick="showQuickCreate()" title="Create New">
+                <i class="fas fa-plus"></i>
+                <span class="action-label">Create</span>
+            </button>
+            
+            <div class="dropdown notifications-dropdown">
+                <button class="topbar-action" onclick="toggleNotifications()" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationCount">3</span>
+                </button>
+                
+                <div class="dropdown-menu notifications-menu" id="notificationsMenu">
+                    <div class="notifications-header">
+                        <h4>Notifications</h4>
+                        <button class="btn-link" onclick="markAllAsRead()">Mark all as read</button>
+                    </div>
+                    
+                    <div class="notifications-list" id="notificationsList">
+                        <!-- Notifications will be loaded here -->
+                        <div class="notification-item unread">
+                            <div class="notification-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="notification-content">
+                                <p>Sarah approved "Invoice #2456"</p>
+                                <span class="notification-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-item unread">
+                            <div class="notification-icon">
+                                <i class="fas fa-share-alt"></i>
+                            </div>
+                            <div class="notification-content">
+                                <p>You shared "Client Folder" with 3 people</p>
+                                <span class="notification-time">Yesterday</span>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <div class="notification-content">
+                                <p>Auto-tagged 24 documents as "Tax"</p>
+                                <span class="notification-time">2 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="notifications-footer">
+                        <a href="notifications.html" class="btn-link">View all notifications</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dropdown user-dropdown">
+                <button class="user-profile" onclick="toggleUserMenu()">
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=4361ee&color=fff" 
+                             alt="User" 
+                             id="userAvatar">
+                    </div>
+                    <span class="user-name" id="userName">John Doe</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                
+                <div class="dropdown-menu user-menu" id="userMenu">
+                    <div class="user-info">
+                        <div class="user-avatar-large">
+                            <img src="https://ui-avatars.com/api/?name=John+Doe&background=4361ee&color=fff" 
+                                 alt="User">
+                        </div>
+                        <div class="user-details">
+                            <h4 id="userFullName">John Doe</h4>
+                            <span class="user-email" id="userEmail">john@example.com</span>
+                            <span class="user-company" id="userCompany">Acme Inc.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-section">
+                        <a href="profile.html" class="menu-item">
+                            <i class="fas fa-user"></i>
+                            <span>My Profile</span>
+                        </a>
+                        
+                        <a href="settings.html" class="menu-item">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                        
+                        <a href="team.html" class="menu-item">
+                            <i class="fas fa-users"></i>
+                            <span>Team Management</span>
+                        </a>
+                        
+                        <a href="billing.html" class="menu-item">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Billing</span>
+                        </a>
+                    </div>
+                    
+                    <div class="menu-section">
+                        <a href="help.html" class="menu-item">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Help & Support</span>
+                        </a>
+                        
+                        <a href="feedback.html" class="menu-item">
+                            <i class="fas fa-comment-alt"></i>
+                            <span>Send Feedback</span>
+                        </a>
+                    </div>
+                    
+                    <div class="menu-section">
+                        <button class="menu-item text-danger" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<style>
+    /* Topbar Styles */
+    .topbar {
+        background-color: white;
+        padding: 0 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        height: 70px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    
+    .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex: 1;
+    }
+    
+    .menu-toggle {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        color: var(--gray-color);
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 4px;
+        display: none;
+        transition: var(--transition);
+    }
+    
+    .menu-toggle:hover {
+        background-color: #f8f9fa;
+        color: var(--primary-color);
+    }
+    
+    .search-box {
+        position: relative;
+        flex: 1;
+        max-width: 500px;
+    }
+    
+    .search-box i {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray-color);
+        font-size: 1rem;
+    }
+    
+    .search-box input {
+        width: 100%;
+        padding: 0.75rem 1rem 0.75rem 2.5rem;
+        border: 1px solid #eaeaea;
+        border-radius: var(--border-radius);
+        font-family: inherit;
+        font-size: 0.95rem;
+        transition: var(--transition);
+    }
+    
+    .search-box input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+    }
+    
+    .search-clear {
+        position: absolute;
+        right: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--gray-color);
+        cursor: pointer;
+        padding: 0.25rem;
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+    
+    .search-box input:not(:placeholder-shown) + .search-clear {
+        opacity: 1;
+    }
+    
+    .topbar-right {
+        display: flex;
+        align-items: center;
+    }
+    
+    .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .topbar-action {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: none;
+        border: none;
+        padding: 0.5rem 1rem;
+        color: var(--gray-color);
+        cursor: pointer;
+        border-radius: var(--border-radius);
+        transition: var(--transition);
+        position: relative;
+    }
+    
+    .topbar-action:hover {
+        background-color: #f8f9fa;
+        color: var(--primary-color);
+    }
+    
+    .action-label {
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+    
+    .notification-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background-color: var(--accent-color);
+        color: white;
+        font-size: 0.7rem;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid white;
+    }
+    
+    .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: none;
+        border: none;
+        padding: 0.5rem;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    
+    .user-profile:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        overflow: hidden;
+    }
+    
+    .user-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .user-name {
+        font-weight: 500;
+        color: var(--dark-color);
+        font-size: 0.95rem;
+    }
+    
+    .user-profile i {
+        font-size: 0.8rem;
+        color: var(--gray-color);
+        transition: transform 0.2s;
+    }
+    
+    .user-profile.active i {
+        transform: rotate(180deg);
+    }
+    
+    /* Dropdown Styles */
+    .dropdown {
+        position: relative;
+    }
+    
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        min-width: 320px;
+        z-index: 1000;
+        display: none;
+        margin-top: 0.5rem;
+    }
+    
+    .dropdown-menu.show {
+        display: block;
+        animation: slideDown 0.2s ease;
+    }
+    
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* Notifications Menu */
+    .notifications-menu {
+        width: 380px;
+        max-height: 500px;
+        overflow-y: auto;
+    }
+    
+    .notifications-header {
+        padding: 1.5rem 1.5rem 1rem;
+        border-bottom: 1px solid #eaeaea;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .notifications-header h4 {
+        margin-bottom: 0;
+        font-size: 1.1rem;
+    }
+    
+    .notifications-list {
+        padding: 0.5rem 0;
+    }
+    
+    .notification-item {
+        display: flex;
+        padding: 1rem 1.5rem;
+        gap: 1rem;
+        transition: var(--transition);
+        border-left: 3px solid transparent;
+    }
+    
+    .notification-item:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .notification-item.unread {
+        border-left-color: var(--primary-color);
+        background-color: rgba(67, 97, 238, 0.05);
+    }
+    
+    .notification-icon {
+        width: 36px;
+        height: 36px;
+        background-color: rgba(67, 97, 238, 0.1);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    
+    .notification-icon i {
+        font-size: 1rem;
+        color: var(--primary-color);
+    }
+    
+    .notification-content {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .notification-content p {
+        margin-bottom: 0.25rem;
+        color: var(--dark-color);
+        font-size: 0.95rem;
+    }
+    
+    .notification-time {
+        font-size: 0.8rem;
+        color: var(--gray-color);
+    }
+    
+    .notifications-footer {
+        padding: 1rem 1.5rem;
+        border-top: 1px solid #eaeaea;
+        text-align: center;
+    }
+    
+    /* User Menu */
+    .user-menu {
+        width: 280px;
+    }
+    
+    .user-info {
+        padding: 1.5rem;
+        border-bottom: 1px solid #eaeaea;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+    
+    .user-avatar-large {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid rgba(67, 97, 238, 0.1);
+    }
+    
+    .user-avatar-large img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .user-details {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .user-details h4 {
+        margin-bottom: 0.25rem;
+        font-size: 1.1rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .user-email, .user-company {
+        display: block;
+        font-size: 0.85rem;
+        color: var(--gray-color);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .menu-section {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #eaeaea;
+    }
+    
+    .menu-section:last-child {
+        border-bottom: none;
+    }
+    
+    .menu-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 1.5rem;
+        color: var(--dark-color);
+        text-decoration: none;
+        transition: var(--transition);
+        cursor: pointer;
+        background: none;
+        border: none;
+        width: 100%;
+        text-align: left;
+        font-family: inherit;
+        font-size: 0.95rem;
+    }
+    
+    .menu-item:hover {
+        background-color: #f8f9fa;
+        color: var(--primary-color);
+    }
+    
+    .menu-item i {
+        width: 20px;
+        color: var(--gray-color);
+    }
+    
+    .menu-item:hover i {
+        color: var(--primary-color);
+    }
+    
+    .menu-item.text-danger {
+        color: var(--danger-color);
+    }
+    
+    .menu-item.text-danger:hover {
+        background-color: rgba(239, 68, 68, 0.1);
+    }
+    
+    /* Quick Create Menu */
+    .quick-create-menu {
+        width: 280px;
+    }
+    
+    .quick-create-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid #eaeaea;
+    }
+    
+    .quick-create-header h4 {
+        margin-bottom: 0.5rem;
+    }
+    
+    .quick-create-header p {
+        color: var(--gray-color);
+        font-size: 0.9rem;
+        margin-bottom: 0;
+    }
+    
+    .quick-create-options {
+        padding: 0.5rem 0;
+    }
+    
+    .quick-create-option {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+        text-decoration: none;
+        color: var(--dark-color);
+        transition: var(--transition);
+    }
+    
+    .quick-create-option:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .quick-create-icon {
+        width: 40px;
+        height: 40px;
+        background-color: rgba(67, 97, 238, 0.1);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .quick-create-icon i {
+        font-size: 1.2rem;
+        color: var(--primary-color);
+    }
+    
+    .quick-create-content h5 {
+        margin-bottom: 0.25rem;
+        font-size: 0.95rem;
+    }
+    
+    .quick-create-content p {
+        color: var(--gray-color);
+        font-size: 0.85rem;
+        margin-bottom: 0;
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 991px) {
+        .menu-toggle {
+            display: block;
+        }
+        
+        .action-label {
+            display: none;
+        }
+        
+        .user-name {
+            display: none;
+        }
+        
+        .topbar-action {
+            padding: 0.5rem;
+        }
+        
+        .search-box {
+            max-width: none;
+        }
+        
+        .notifications-menu,
+        .user-menu,
+        .quick-create-menu {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            width: 100%;
+            max-height: calc(100vh - 70px);
+            border-radius: 0;
+            margin-top: 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+    }
+    
+    @media (max-width: 767px) {
+        .topbar {
+            padding: 0 1rem;
+        }
+        
+        .search-box {
+            margin-right: 0;
+        }
+    }
+    
+    @media (max-width: 575px) {
+        .topbar-left {
+            gap: 0.5rem;
+        }
+        
+        .topbar-actions {
+            gap: 0.25rem;
+        }
+        
+        .topbar-action {
+            padding: 0.5rem;
+        }
+    }
+</style>
+
+<script>
+    // Initialize navbar functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        loadUserData();
+        loadNotifications();
+        initializeSearch();
+        
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.dropdown')) {
+                closeAllDropdowns();
+            }
+        });
+    });
+    
+    // Load user data from localStorage or API
+    function loadUserData() {
+        const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+        
+        if (userData.name) {
+            document.getElementById('userName').textContent = userData.name;
+            document.getElementById('userFullName').textContent = userData.name;
+        }
+        
+        if (userData.email) {
+            document.getElementById('userEmail').textContent = userData.email;
+        }
+        
+        if (userData.company) {
+            document.getElementById('userCompany').textContent = userData.company;
+        }
+        
+        // Update avatar if available
+        if (userData.avatar) {
+            document.querySelectorAll('.user-avatar img, .user-avatar-large img').forEach(img => {
+                img.src = userData.avatar;
+            });
+        }
+    }
+    
+    // Load notifications
+    function loadNotifications() {
+        // In production, fetch from API
+        // For now, we'll use the static HTML
+    }
+    
+    // Initialize search functionality
+    function initializeSearch() {
+        const searchInput = document.getElementById('globalSearch');
+        const searchClear = document.querySelector('.search-clear');
+        
+        searchInput.addEventListener('input', function() {
+            if (this.value.trim()) {
+                searchClear.style.opacity = '1';
+            } else {
+                searchClear.style.opacity = '0';
+            }
+        });
+    }
+    
+    // Toggle sidebar
+    function toggleSidebar() {
+        const sidebar = document.querySelector('.sidebar');
+        if (sidebar) {
+            sidebar.classList.toggle('collapsed');
+        }
+    }
+    
+    // Handle global search
+    function handleGlobalSearch(event) {
+        if (event.key === 'Enter') {
+            const query = event.target.value.trim();
+            if (query) {
+                window.location.href = `/search?q=${encodeURIComponent(query)}`;
+            }
+        }
+    }
+    
+    function clearSearch() {
+        const searchInput = document.getElementById('globalSearch');
+        searchInput.value = '';
+        searchInput.focus();
+        document.querySelector('.search-clear').style.opacity = '0';
+    }
+    
+    // Show upload modal
+    function showUploadModal() {
+        // Dispatch event for parent page to handle
+        document.dispatchEvent(new CustomEvent('navbar:upload'));
+    }
+    
+    // Quick create menu
+    function showQuickCreate() {
+        const menu = document.createElement('div');
+        menu.className = 'dropdown-menu quick-create-menu';
+        menu.innerHTML = `
+            <div class="quick-create-header">
+                <h4>Create New</h4>
+                <p>Choose what you want to create</p>
+            </div>
+            <div class="quick-create-options">
+                <a href="#" class="quick-create-option" onclick="createDocument()">
+                    <div class="quick-create-icon">
+                        <i class="fas fa-file"></i>
+                    </div>
+                    <div class="quick-create-content">
+                        <h5>New Document</h5>
+                        <p>Create a new text document</p>
+                    </div>
+                </a>
+                <a href="#" class="quick-create-option" onclick="createFolder()">
+                    <div class="quick-create-icon">
+                        <i class="fas fa-folder-plus"></i>
+                    </div>
+                    <div class="quick-create-content">
+                        <h5>New Folder</h5>
+                        <p>Organize your documents</p>
+                    </div>
+                </a>
+                <a href="#" class="quick-create-option" onclick="createWorkflow()">
+                    <div class="quick-create-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="quick-create-content">
+                        <h5>New Workflow</h5>
+                        <p>Automate document processes</p>
+                    </div>
+                </a>
+                <a href="#" class="quick-create-option" onclick="createTemplate()">
+                    <div class="quick-create-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div class="quick-create-content">
+                        <h5>New Template</h5>
+                        <p>Create reusable templates</p>
+                    </div>
+                </a>
+            </div>
+        `;
+        
+        // Remove existing quick create menu
+        const existingMenu = document.querySelector('.quick-create-menu');
+        if (existingMenu) {
+            existingMenu.remove();
+        }
+        
+        // Add and show new menu
+        document.querySelector('.topbar-action[onclick="showQuickCreate()"]').parentElement.appendChild(menu);
+        menu.classList.add('show');
+        
+        // Close other dropdowns
+        closeAllDropdowns();
+        document.getElementById('userMenu')?.classList.remove('show');
+        document.getElementById('notificationsMenu')?.classList.remove('show');
+    }
+    
+    // Quick create actions
+    function createDocument() {
+        alert('Create new document');
+    }
+    
+    function createFolder() {
+        document.dispatchEvent(new CustomEvent('navbar:create-folder'));
+    }
+    
+    function createWorkflow() {
+        window.location.href = 'workflows.html?action=create';
+    }
+    
+    function createTemplate() {
+        alert('Create new template');
+    }
+    
+    // Notifications
+    function toggleNotifications() {
+        const menu = document.getElementById('notificationsMenu');
+        const userMenu = document.getElementById('userMenu');
+        
+        if (menu.classList.contains('show')) {
+            menu.classList.remove('show');
+        } else {
+            menu.classList.add('show');
+            userMenu?.classList.remove('show');
+            document.querySelector('.quick-create-menu')?.remove();
+        }
+    }
+    
+    function markAllAsRead() {
+        const unreadItems = document.querySelectorAll('.notification-item.unread');
+        unreadItems.forEach(item => {
+            item.classList.remove('unread');
+        });
+        
+        // Update badge
+        document.getElementById('notificationCount').textContent = '0';
+    }
+    
+    // User menu
+    function toggleUserMenu() {
+        const menu = document.getElementById('userMenu');
+        const notificationsMenu = document.getElementById('notificationsMenu');
+        
+        if (menu.classList.contains('show')) {
+            menu.classList.remove('show');
+        } else {
+            menu.classList.add('show');
+            notificationsMenu?.classList.remove('show');
+            document.querySelector('.quick-create-menu')?.remove();
+        }
+    }
+    
+    // Close all dropdowns
+    function closeAllDropdowns() {
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            menu.classList.remove('show');
+        });
+    }
+    
+    // Logout
+    function logout() {
+        if (confirm('Are you sure you want to logout?')) {
+            localStorage.removeItem('userToken');
+            localStorage.removeItem('userData');
+            window.location.href = 'index.html';
+        }
+    }
+    
+    // Event listeners for parent page
+    document.addEventListener('navbar:upload', function() {
+        // This should be handled by the parent page
+        console.log('Upload triggered from navbar');
+    });
+    
+    document.addEventListener('navbar:create-folder', function() {
+        // This should be handled by the parent page
+        console.log('Create folder triggered from navbar');
+    });
+</script>

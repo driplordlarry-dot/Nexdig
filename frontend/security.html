@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security - DocHub</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .security-page { min-height: 100vh; background: radial-gradient(circle at 80% 10%, #daf2e7 0%, #f8fcfa 30%, #ffffff 60%); }
+        .topbar { border-bottom: 1px solid #e4ece7; background: #fff; }
+        .topbar .inner { max-width: 1100px; margin: 0 auto; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .topbar .logo { color: #0d2f45; text-decoration: none; font-weight: 700; display: flex; gap: .5rem; align-items: center; }
+        .hero { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1rem 1.2rem; }
+        .hero h1 { margin: 0 0 .55rem; font-size: 2.2rem; color: #09263b; }
+        .hero p { margin: 0; color: #385267; max-width: 740px; }
+        .badges { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+        .badge { background: #eaf8f0; border: 1px solid #cde9da; color: #1b5b42; padding: .45rem .7rem; border-radius: 999px; font-size: .9rem; }
+        .grid { max-width: 1100px; margin: 0 auto; padding: 0 1rem 2.5rem; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .9rem; }
+        .card { background: #fff; border: 1px solid #e2ebe7; border-radius: 14px; padding: 1rem; }
+        .card h2 { margin: 0 0 .5rem; font-size: 1.2rem; color: #10344d; }
+        .card p, .card li { color: #2f4860; line-height: 1.6; }
+        .wide { grid-column: 1 / -1; }
+        @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="security-page">
+    <header class="topbar">
+        <div class="inner">
+            <a href="/" class="logo"><i class="fas fa-folder-open"></i> <span>DocHub</span></a>
+            <a href="/" class="btn btn-outline">Back to Home</a>
+        </div>
+    </header>
+    <section class="hero">
+        <h1>Security at DocHub</h1>
+        <p>Security is built into our product architecture, operational controls, and incident response lifecycle.</p>
+        <div class="badges">
+            <span class="badge">Encryption in Transit</span>
+            <span class="badge">Role-Based Access</span>
+            <span class="badge">Audit Logging</span>
+            <span class="badge">Continuous Monitoring</span>
+        </div>
+    </section>
+    <section class="grid">
+        <article class="card">
+            <h2><i class="fas fa-lock"></i> Data Encryption</h2>
+            <p>Connections use TLS to protect data in transit. Sensitive credentials and tokens are stored with security controls designed to reduce unauthorized access risk.</p>
+        </article>
+        <article class="card">
+            <h2><i class="fas fa-user-shield"></i> Identity & Access</h2>
+            <p>Authentication and session management are enforced to protect accounts.</p>
+            <ul>
+                <li>Hashed passwords and secure session cookies.</li>
+                <li>Role-based permissions for access control.</li>
+                <li>Login activity and security-relevant audit events.</li>
+            </ul>
+        </article>
+        <article class="card">
+            <h2><i class="fas fa-history"></i> Auditability</h2>
+            <p>Document actions and user activities are logged for traceability, investigation support, and accountability.</p>
+        </article>
+        <article class="card">
+            <h2><i class="fas fa-network-wired"></i> Infrastructure Controls</h2>
+            <p>We apply environment hardening, least-privilege service access, and operational safeguards to protect platform availability and integrity.</p>
+        </article>
+        <article class="card wide">
+            <h2><i class="fas fa-radiation"></i> Incident Response</h2>
+            <p>We maintain a response process to triage, contain, investigate, and remediate security incidents.</p>
+            <ul>
+                <li>Detection and severity assessment.</li>
+                <li>Containment and mitigation actions.</li>
+                <li>Customer communication for high-impact incidents.</li>
+                <li>Post-incident review and control improvements.</li>
+            </ul>
+        </article>
+        <article class="card wide">
+            <h2><i class="fas fa-bug"></i> Vulnerability Reporting</h2>
+            <p>If you discover a potential vulnerability, report it through our <a href="/contact">contact page</a> with reproduction steps and impact details. We review and prioritize submissions promptly.</p>
+        </article>
+    </section>
+    <script src="/scripts/utils.js"></script></body>
+</html>
